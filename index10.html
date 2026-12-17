@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script id="oz-anim-toggle">(()=>{let off=false;try{off=localStorage.getItem("oz-anim")==="off"}catch(e){}
+window.__ANIM_OFF=off;if(!off)return;document.documentElement.classList.add("anim-off");
+const mm=window.matchMedia.bind(window);
+window.matchMedia=q=>/prefers-reduced-motion\s*:\s*reduce/.test(q)?{matches:true,media:q,onchange:null,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){},dispatchEvent(){return false}}:mm(q);
+try{Object.defineProperty(window,"ANIMATED",{get:()=>false,set(){},configurable:true})}catch(e){}})();</script>
+<style>
+.anim-off *,.anim-off *::before,.anim-off *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.anim-off .n-snow,.anim-off .f-fx{display:none!important}
+.oz-anim{position:fixed;right:16px;bottom:18px;z-index:81;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(15,12,10,.88);color:#fff;font:700 .78rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.oz-anim:hover{background:rgba(15,12,10,.96)}
+.oz-anim:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}
+.oz-anim .dot{width:9px;height:9px;border-radius:50%;background:#3fd46b;box-shadow:0 0 8px #3fd46b}
+.anim-off .oz-anim .dot{background:#888;box-shadow:none}
+@media(max-width:900px){.oz-anim{bottom:74px;right:10px;padding:9px 13px}}
+</style>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -795,5 +810,10 @@ if(want&&T[want]){sel.value=want;render(want)}else{const a=auto();render(a.k,a.r
 if(!RM)requestAnimationFrame(tick);
 })();
 </script>
+<script>(()=>{const off=!!window.__ANIM_OFF,b=document.createElement("button");b.type="button";b.className="oz-anim";
+b.setAttribute("aria-pressed",String(!off));b.title=off?"Réactiver les animations":"Couper les animations (neige, confettis, défilement animé)";
+b.innerHTML=`<span class="dot" aria-hidden="true"></span>Animations : ${off?"OFF":"ON"}`;
+b.addEventListener("click",()=>{try{localStorage.setItem("oz-anim",off?"on":"off")}catch(e){}location.reload()});
+document.body.appendChild(b)})();</script>
 </body>
 </html>
