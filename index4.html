@@ -70,6 +70,17 @@ tailwind.config = { theme: { extend: {
   .ba .handle{left:var(--pos)}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.marquee{animation:none}}
 </style>
+<style id="f-light-layer">
+/* ===== Fêtes de l'année ===== */
+.f-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
+.n-lights{position:absolute;left:0;right:0;bottom:-16px;height:20px;pointer-events:none;z-index:2}
+.n-lights svg,.f-row-lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.n-b{position:absolute;top:5px;width:8px;height:12px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;transform:translateX(-50%);animation:n-tw 2.4s ease-in-out infinite}
+.n-b::before{content:"";position:absolute;top:-3px;left:2px;width:4px;height:4px;background:#2a2a2a;border-radius:1px}
+@keyframes n-tw{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.7)}}
+.f-pick{display:none}
+.n-lights{display:block}
+</style>
 </head>
 <body class="bg-noir text-creme antialiased">
 
@@ -577,6 +588,85 @@ $("#rdvForm").addEventListener("submit", e => {
   $("#copyBtn").onclick = () => navigator.clipboard?.writeText(recap).then(() => $("#copyBtn").textContent="Récapitulatif copié ✓");
   $("#rdvForm").classList.add("hidden"); $("#rdvDone").classList.remove("hidden");
 });
+</script>
+
+<script>
+(()=>{
+const T={"nouvel-an": {"name": "Nouvel An", "emoji": "🥂", "main": "#b8891c", "acc": "#ffd76a", "lights": ["#ffd24a", "#ffffff", "#e8c26b"], "fx": "confetti", "fxc": ["#ffd76a", "#f5f5f5", "#c9a227", "#e8e8e8"]}, "carnaval": {"name": "Mardi gras & carnaval", "emoji": "🎭", "main": "#7b2ff7", "acc": "#ffd24a", "lights": ["#ff3b8d", "#ffd24a", "#3fd4c8", "#7b2ff7"], "fx": "confetti", "fxc": ["#ff3b8d", "#ffd24a", "#3fd4c8", "#7b2ff7", "#ff8a3d"]}, "rois": {"name": "Galette & Chandeleur", "emoji": "👑", "main": "#a0522d", "acc": "#ffd76a", "lights": ["#ffd24a", "#ffb347"], "fx": "glyph", "fxc": ["#ffd76a", "#ffe9a8"], "glyphs": ["★", "✦"]}, "valentin": {"name": "Saint-Valentin", "emoji": "💘", "main": "#d6245a", "acc": "#ff9cbc", "lights": ["#ff3b6b", "#ff9cbc", "#ffffff"], "fx": "glyph", "fxc": ["#ff3b6b", "#ff7aa2", "#ffc2d4"], "glyphs": ["❤", "♥"]}, "paques": {"name": "Pâques & printemps", "emoji": "🐣", "main": "#3f9e6a", "acc": "#ffe08a", "lights": ["#ffe08a", "#a8e6cf", "#ffb7d5", "#b5c7ff"], "fx": "petal", "fxc": ["#ffd1e0", "#fff3b0", "#c8f0d8", "#d6e0ff"]}, "meres": {"name": "Fête des mères", "emoji": "💐", "main": "#c2416b", "acc": "#ffc2d4", "lights": ["#ff7aa2", "#ffc2d4", "#ffffff"], "fx": "petal", "fxc": ["#ff9cbc", "#ffc2d4", "#ffe1ea"]}, "musique": {"name": "Fête de la musique", "emoji": "🎶", "main": "#e0703f", "acc": "#ffd24a", "lights": ["#ff3b3b", "#ffd24a", "#3fd46b", "#4aa8ff"], "fx": "glyph", "fxc": ["#ffd24a", "#ff8a3d", "#4aa8ff", "#3fd46b"], "glyphs": ["♪", "♫", "♬"]}, "peres": {"name": "Fête des pères", "emoji": "👔", "main": "#2f6fb5", "acc": "#9cc7ff", "lights": ["#4aa8ff", "#ffffff", "#ffd24a"], "fx": "glyph", "fxc": ["#9cc7ff", "#ffd76a"], "glyphs": ["✦", "★"]}, "juillet": {"name": "14 juillet", "emoji": "🎆", "main": "#1f4fb5", "acc": "#ff6b6b", "lights": ["#2f5bff", "#ffffff", "#ff3b3b"], "fx": "confetti", "fxc": ["#2f5bff", "#ffffff", "#ff3b3b"]}, "ete": {"name": "L'été", "emoji": "☀️", "main": "#e8891c", "acc": "#ffd24a", "lights": ["#ffd24a", "#ffb347", "#ff8a3d"], "fx": "rise", "fxc": ["#ffd24a", "#ffb347", "#fff2c4"]}, "rentree": {"name": "La rentrée", "emoji": "🍂", "main": "#b5542a", "acc": "#f2b66d", "lights": ["#e8891c", "#c0562f", "#ffd24a"], "fx": "petal", "fxc": ["#d9772b", "#b5542a", "#e8b04a", "#8a3b26"]}, "halloween": {"name": "Halloween", "emoji": "🎃", "main": "#e2591b", "acc": "#ffa24a", "lights": ["#ff7a1a", "#9b4dff", "#7dff6a"], "fx": "glyph", "fxc": ["#ff8a2a", "#b07cff"], "glyphs": ["🎃", "✦", "🦇"]}, "noel": {"name": "Noël", "emoji": "🎄", "main": "#c8202e", "acc": "#ffd24a", "lights": ["#ff3b3b", "#ffd24a", "#3fd46b", "#4aa8ff", "#ff8a3d"], "fx": "snow", "fxc": ["#ffffff"]}}, ORDER=["nouvel-an", "carnaval", "rois", "valentin", "paques", "meres", "musique", "peres", "juillet", "ete", "rentree", "halloween", "noel"], C={};
+const D=(y,m,d)=>new Date(y,m-1,d);
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h-22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return D(y,mo,da)}
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const lastSun=(y,m)=>{let d=D(y,m+1,0);while(d.getDay())d=add(d,-1);return d};
+const nthSun=(y,m,n)=>{let d=D(y,m,1);while(d.getDay())d=add(d,1);return add(d,7*(n-1))};
+function meres(y){const l=lastSun(y,5),pent=add(easter(y),49);return +l===+pent?nthSun(y,6,1):l}
+// [début, jour J, fin, libellé, message du jour]
+const R={
+ "nouvel-an":y=>[D(y,12,26),D(y+1,1,1),D(y+1,1,5),"le Nouvel An","Bonne année !"],
+ "carnaval":y=>{const mg=add(easter(y),-47);return[add(mg,-7),mg,mg,"Mardi gras","C'est Mardi gras !"]},
+ "rois":y=>[D(y,1,6),D(y,2,2),D(y,2,2),"la Chandeleur","C'est la Chandeleur !"],
+ "valentin":y=>[D(y,2,3),D(y,2,14),D(y,2,14),"la Saint-Valentin","Joyeuse Saint-Valentin !"],
+ "paques":y=>{const e=easter(y);return[add(e,-10),e,add(e,1),"Pâques","Joyeuses Pâques !"]},
+ "meres":y=>{const m=meres(y);return[add(m,-10),m,m,"la fête des mères","Bonne fête maman !"]},
+ "musique":y=>[D(y,6,18),D(y,6,21),D(y,6,21),"la fête de la musique","C'est la fête de la musique !"],
+ "peres":y=>{const p=nthSun(y,6,3);return[add(p,-7),p,p,"la fête des pères","Bonne fête papa !"]},
+ "juillet":y=>[D(y,7,8),D(y,7,14),D(y,7,14),"le 14 juillet","Bonne fête nationale !"],
+ "ete":y=>[D(y,6,22),D(y,6,21),D(y,8,31),"l'été","Bel été !"],
+ "rentree":y=>[D(y,9,1),D(y,9,1),D(y,9,30),"la rentrée","Bonne rentrée !"],
+ "halloween":y=>[D(y,10,15),D(y,10,31),D(y,10,31),"Halloween","Joyeux Halloween !"],
+ "noel":y=>[D(y,12,1),D(y,12,25),D(y,12,25),"Noël","Joyeux Noël !"]
+};
+const now=new Date(),today=D(now.getFullYear(),now.getMonth()+1,now.getDate()),Y=today.getFullYear();
+function auto(){
+  for(const k of ORDER)for(const y of [Y-1,Y]){const r=R[k](y);if(today>=r[0]&&today<=r[2])return {k,r}}
+  let best=null;for(const k of ORDER)for(const y of [Y,Y+1]){const r=R[k](y);if(r[0]>today&&(!best||r[0]<best.r[0]))best={k,r}}
+  return best;
+}
+function rangeFor(k){for(const y of [Y-1,Y,Y+1]){const r=R[k](y);if(today<=r[2])return r}return R[k](Y+1)}
+function countTxt(r){const n=Math.round((r[1]-today)/864e5);if(n>0)return `J-${n} avant ${r[3]}`;return r[4]}
+const COLS=()=>cur.lights;let cur=null;
+function lights(host,step){if(!host)return;host.innerHTML="";const w=host.clientWidth||innerWidth,n=Math.max(6,Math.round(w/step));
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");let d="M0 4";for(let i=0;i<n;i++){const x0=w*i/n,x1=w*(i+1)/n;d+=` Q${(x0+x1)/2} 12 ${x1} 4`}
+  svg.innerHTML=`<path d="${d}" fill="none" stroke="#1c1c1c" stroke-width="1.6"/>`;host.appendChild(svg);const L=COLS();
+  for(let i=0;i<n;i++){const b=document.createElement("span");b.className="n-b";const c=L[i%L.length];b.style.left=(w*(i+.5)/n)+"px";b.style.background=c;b.style.boxShadow=`0 0 10px 2px ${c}`;b.style.animationDelay=(-(i*.37)%2.4)+"s";host.appendChild(b)}}
+function setLights(){const hdr=document.getElementById("hdr");if(hdr){let h=hdr.querySelector(".n-lights");if(!h){h=document.createElement("div");h.className="n-lights";h.setAttribute("aria-hidden","true");hdr.appendChild(h)}lights(h,46)}
+  document.querySelectorAll(".f-row-lights").forEach(h=>lights(h,52))}
+const sec=document.getElementById("fetes");
+function render(k,r){cur=T[k];setLights();initFx();const c=C[k];if(!sec||!c)return;
+  sec.style.setProperty("--f-main",cur.main);sec.style.setProperty("--f-acc",cur.acc);
+  let rr=r||rangeFor(k);if(c.target){const [mm,dd]=c.target.split("-").map(Number);let t=D(Y,mm,dd);if(t<today)t=D(Y+1,mm,dd);rr=[rr[0],t,rr[2],c.label,c.greet]}
+  sec.querySelector(".f-ey").innerHTML=c.eyebrow;sec.querySelector(".f-count").textContent=countTxt(rr);
+  sec.querySelector("h2").innerHTML=c.h2;sec.querySelector(".f-lead").textContent=c.lead;
+  sec.querySelector(".f-cards").innerHTML=c.cards.map(([i,t,p])=>`<div class="f-card"><div class="ic" aria-hidden="true">${i}</div><h3>${t}</h3><p>${p}</p></div>`).join("");}
+// sélecteur d'aperçu
+let sel={value:""};if(sec){const pick=document.createElement("label");pick.className="f-pick";pick.innerHTML=`<span aria-hidden="true">🎉</span><small>Aperçu des fêtes</small>`;
+sel=document.createElement("select");sel.setAttribute("aria-label","Choisir la fête à afficher");
+sel.innerHTML=`<option value="">Aujourd'hui (auto)</option>`+ORDER.map(k=>`<option value="${k}">${T[k].emoji} ${T[k].name}</option>`).join("");
+pick.appendChild(sel);document.body.appendChild(pick);
+sel.addEventListener("change",()=>{const k=sel.value;if(k){render(k);history.replaceState(null,"","?fete="+k)}else{const a=auto();render(a.k,a.r);history.replaceState(null,"",location.pathname)}});}
+// particules
+const cv=document.createElement("canvas");cv.className="f-fx";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);
+const g=cv.getContext("2d");let W,H,P=[];const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function initFx(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);
+  const n=(W<700?40:80)*(cur.fx==="glyph"?.45:1);P=Array.from({length:Math.round(n)},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.4,s:.3+Math.random()*.9,p:Math.random()*6.3,a:Math.random()*6.3,c:cur.fxc[Math.floor(Math.random()*cur.fxc.length)],gl:cur.glyphs?cur.glyphs[Math.floor(Math.random()*cur.glyphs.length)]:""}))}
+addEventListener("resize",()=>{clearTimeout(window.__ft);window.__ft=setTimeout(()=>{if(cur){setLights();initFx()}},150)});
+let last=performance.now();
+function tick(t){const dt=Math.min(50,t-last)/16;last=t;g.clearRect(0,0,W,H);
+  if(cur&&!document.hidden){const fx=cur.fx;
+    for(const q of P){q.a+=.03*dt;
+      if(fx==="rise"){q.y-=q.s*.6*dt;if(q.y<-10){q.y=H+10;q.x=Math.random()*W}}else{q.y+=q.s*dt*(fx==="confetti"?1.4:1);if(q.y>H+10){q.y=-10;q.x=Math.random()*W}}
+      q.x+=Math.sin(t/1600+q.p)*.4*dt;g.save();g.translate(q.x,q.y);
+      if(fx==="snow"){g.fillStyle="rgba(255,255,255,.9)";g.shadowColor="rgba(70,100,140,.55)";g.shadowBlur=3;g.globalAlpha=.5+.5*(q.r/3.2);g.beginPath();g.arc(0,0,q.r,0,7);g.fill()}
+      else if(fx==="confetti"){g.rotate(q.a);g.scale(1,Math.sin(q.a*1.7));g.fillStyle=q.c;g.fillRect(-q.r*1.6,-q.r,q.r*3.2,q.r*2)}
+      else if(fx==="petal"){g.rotate(q.a*.5);g.fillStyle=q.c;g.globalAlpha=.85;g.beginPath();g.ellipse(0,0,q.r*2.4,q.r*1.3,0,0,7);g.fill()}
+      else if(fx==="rise"){const rg=g.createRadialGradient(0,0,0,0,0,q.r*5);rg.addColorStop(0,q.c);rg.addColorStop(1,"rgba(255,210,80,0)");g.globalAlpha=.55;g.fillStyle=rg;g.beginPath();g.arc(0,0,q.r*5,0,7);g.fill()}
+      else{g.rotate(Math.sin(q.a)*.4);g.fillStyle=q.c;g.globalAlpha=.85;g.shadowColor="rgba(0,0,0,.35)";g.shadowBlur=3;g.font=`${10+q.r*6}px system-ui,serif`;g.textAlign="center";g.textBaseline="middle";g.fillText(q.gl,0,0)}
+      g.restore()}}
+  if(!RM)requestAnimationFrame(tick)}
+// démarrage
+const want=new URLSearchParams(location.search).get("fete");
+if(want&&T[want]){sel.value=want;render(want)}else{const a=auto();render(a.k,a.r)}
+if(!RM)requestAnimationFrame(tick);
+})();
 </script>
 <script>(()=>{const off=!!window.__ANIM_OFF,b=document.createElement("button");b.type="button";b.className="oz-anim";
 b.setAttribute("aria-pressed",String(!off));b.title=off?"Réactiver les animations":"Couper les animations (neige, confettis, défilement animé)";

@@ -772,19 +772,18 @@ function lights(host,step){if(!host)return;host.innerHTML="";const w=host.client
 function setLights(){const hdr=document.getElementById("hdr");if(hdr){let h=hdr.querySelector(".n-lights");if(!h){h=document.createElement("div");h.className="n-lights";h.setAttribute("aria-hidden","true");hdr.appendChild(h)}lights(h,46)}
   document.querySelectorAll(".f-row-lights").forEach(h=>lights(h,52))}
 const sec=document.getElementById("fetes");
-function render(k,r){cur=T[k];const c=C[k];if(!sec||!c)return;
+function render(k,r){cur=T[k];setLights();initFx();const c=C[k];if(!sec||!c)return;
   sec.style.setProperty("--f-main",cur.main);sec.style.setProperty("--f-acc",cur.acc);
   let rr=r||rangeFor(k);if(c.target){const [mm,dd]=c.target.split("-").map(Number);let t=D(Y,mm,dd);if(t<today)t=D(Y+1,mm,dd);rr=[rr[0],t,rr[2],c.label,c.greet]}
   sec.querySelector(".f-ey").innerHTML=c.eyebrow;sec.querySelector(".f-count").textContent=countTxt(rr);
   sec.querySelector("h2").innerHTML=c.h2;sec.querySelector(".f-lead").textContent=c.lead;
-  sec.querySelector(".f-cards").innerHTML=c.cards.map(([i,t,p])=>`<div class="f-card"><div class="ic" aria-hidden="true">${i}</div><h3>${t}</h3><p>${p}</p></div>`).join("");
-  setLights();initFx();}
+  sec.querySelector(".f-cards").innerHTML=c.cards.map(([i,t,p])=>`<div class="f-card"><div class="ic" aria-hidden="true">${i}</div><h3>${t}</h3><p>${p}</p></div>`).join("");}
 // sélecteur d'aperçu
-const pick=document.createElement("label");pick.className="f-pick";pick.innerHTML=`<span aria-hidden="true">🎉</span><small>Aperçu des fêtes</small>`;
-const sel=document.createElement("select");sel.setAttribute("aria-label","Choisir la fête à afficher");
+let sel={value:""};if(sec){const pick=document.createElement("label");pick.className="f-pick";pick.innerHTML=`<span aria-hidden="true">🎉</span><small>Aperçu des fêtes</small>`;
+sel=document.createElement("select");sel.setAttribute("aria-label","Choisir la fête à afficher");
 sel.innerHTML=`<option value="">Aujourd'hui (auto)</option>`+ORDER.map(k=>`<option value="${k}">${T[k].emoji} ${T[k].name}</option>`).join("");
 pick.appendChild(sel);document.body.appendChild(pick);
-sel.addEventListener("change",()=>{const k=sel.value;if(k){render(k);history.replaceState(null,"","?fete="+k)}else{const a=auto();render(a.k,a.r);history.replaceState(null,"",location.pathname)}});
+sel.addEventListener("change",()=>{const k=sel.value;if(k){render(k);history.replaceState(null,"","?fete="+k)}else{const a=auto();render(a.k,a.r);history.replaceState(null,"",location.pathname)}});}
 // particules
 const cv=document.createElement("canvas");cv.className="f-fx";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);
 const g=cv.getContext("2d");let W,H,P=[];const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
