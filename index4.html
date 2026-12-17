@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>By Marciano – Coloriste Visagiste à Vincennes</title>
+<meta name="description" content="By Marciano, coiffeur coloriste visagiste au 111 rue de Fontenay à Vincennes : coloration, balayage, lissage brésilien, coupes femme, homme et junior. Nocturne le jeudi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { noir:'#0B0B0C', charbon:'#161618', ardoise:'#232327', laiton:'#C8A46B', laitonDark:'#A8864F', prune:'#7D2A5E', pruneLight:'#B36A97', creme:'#F5F1EA', perle:'#D8D6D2', gris:'#8C8A87' },
+  fontFamily: { display:['Archivo','system-ui','sans-serif'], script:['"Cormorant Garamond"','Georgia','serif'], sans:['Inter','system-ui','sans-serif'] }
+} } }
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"By Marciano","telephone":"+33158642452",
+"address":{"@type":"PostalAddress","streetAddress":"111 rue de Fontenay","postalCode":"94300","addressLocality":"Vincennes","addressCountry":"FR"},
+"openingHours":["Mo-We 09:30-19:30","Th 09:30-20:30","Fr 09:30-19:30","Sa 09:00-19:00"],
+"sameAs":["https://www.instagram.com/bymarcianovincennes/"]}
+</script>
+<style>
+  body{font-family:Inter,system-ui,sans-serif}
+  .h-display{font-family:Archivo,system-ui,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+  /* Ambiance « salon de nuit » du hero : lampes, miroirs, reflets */
+  .scene{background:
+     radial-gradient(ellipse 30% 40% at 78% 18%, rgba(200,164,107,.35), transparent 70%),
+     radial-gradient(ellipse 22% 30% at 58% 12%, rgba(200,164,107,.18), transparent 70%),
+     radial-gradient(ellipse 50% 45% at 85% 85%, rgba(125,42,94,.35), transparent 70%),
+     linear-gradient(180deg,#121214 0%,#0b0b0c 70%)}
+  .scene::before{content:"";position:absolute;inset:0;background:
+     repeating-linear-gradient(90deg,transparent 0 160px,rgba(255,255,255,.025) 160px 161px)}
+  .spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--x,70%) var(--y,30%),rgba(200,164,107,.13),transparent 60%);transition:background .1s}
+  .outline-txt{color:transparent;-webkit-text-stroke:1px rgba(245,241,234,.12)}
+  .gold-line{background:linear-gradient(90deg,#C8A46B,#E9D3A6 50%,#C8A46B)}
+  .btn-gold{background:#C8A46B;color:#0B0B0C}
+  .btn-gold:hover{background:#E0C28C}
+  .tab-on{background:#C8A46B!important;color:#0B0B0C!important;border-color:#C8A46B!important}
+  .look{transition:opacity .35s ease,transform .35s ease}
+  .look.hide{display:none}
+  .row-today td{color:#7D2A5E;font-weight:600}
+  dialog::backdrop{background:rgba(11,11,12,.75);backdrop-filter:blur(4px)}
+  .marquee{animation:mq 32s linear infinite}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  #progress{transform-origin:0 50%;transform:scaleX(0)}
+  header.solid{background:rgba(11,11,12,.92);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.08)}
+  /* Avant / après */
+  .ba{--pos:50%}
+  .ba .after{clip-path:inset(0 0 0 var(--pos))}
+  .ba .handle{left:var(--pos)}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.marquee{animation:none}}
+</style>
+</head>
+<body class="bg-noir text-creme antialiased">
+
+<div id="progress" class="fixed top-0 inset-x-0 h-[2px] gold-line z-50"></div>
+
+<!-- ================= EN-TÊTE ================= -->
+<header id="hdr" class="fixed top-0 inset-x-0 z-40 border-b border-transparent transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-5 h-[78px] flex items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-3 whitespace-nowrap">
+      <span class="w-10 h-10 border border-laiton/70 flex items-center justify-center font-display font-black text-laiton text-sm">BM</span>
+      <span class="leading-none">
+        <span class="block font-display font-extrabold tracking-[.14em] text-[1.05rem]">BY MARCIANO</span>
+        <span class="block text-[.55rem] tracking-[.42em] uppercase text-gris mt-1.5">Coloriste · Visagiste</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-9 text-[.74rem] tracking-[.18em] uppercase whitespace-nowrap text-perle">
+      <a href="#experience" class="hover:text-laiton transition">L'expérience</a>
+      <a href="#tarifs" class="hover:text-laiton transition">Tarifs</a>
+      <a href="#lookbook" class="hover:text-laiton transition">Lookbook</a>
+      <a href="#infos" class="hover:text-laiton transition">Infos</a>
+      <button data-rdv class="btn-gold px-5 py-3 font-semibold tracking-[.18em] uppercase transition">Réserver</button>
+    </nav>
+    <button id="burger" class="lg:hidden p-2" aria-label="Ouvrir le menu" aria-expanded="false">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+  </div>
+  <div id="mobileNav" class="hidden lg:hidden bg-noir/95 border-t border-white/10">
+    <div class="px-5 py-6 flex flex-col gap-5 text-sm tracking-[.2em] uppercase">
+      <a href="#experience">L'expérience</a><a href="#tarifs">Tarifs</a><a href="#lookbook">Lookbook</a><a href="#infos">Infos</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<!-- Pour mettre une photo du salon en fond : remplir HERO_IMG dans les réglages en bas -->
+<section id="hero" class="relative min-h-[100svh] scene overflow-hidden flex items-end">
+  <div id="heroImg" class="absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-700"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-noir via-noir/80 to-noir/10"></div>
+  <div class="spot" id="spot"></div>
+  <span class="outline-txt h-display absolute -right-6 top-24 text-[22vw] lg:text-[16vw] select-none pointer-events-none leading-none">BM</span>
+
+  <div class="relative max-w-7xl mx-auto px-5 w-full pb-20 pt-36">
+    <div class="flex items-center gap-4 reveal">
+      <span class="w-10 h-px bg-laiton"></span>
+      <span class="text-[.7rem] tracking-[.35em] uppercase text-laiton font-medium">Salon de coiffure · Vincennes</span>
+    </div>
+    <h1 class="h-display mt-6 text-[3.3rem] sm:text-7xl lg:text-[7.2rem] reveal d1">
+      Couleur.<br>Style.<br><span class="text-laiton">Confiance.</span>
+    </h1>
+    <div class="mt-8 grid lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-6 reveal d2">
+        <p class="text-perle text-lg leading-relaxed max-w-xl">
+          Coloriste et visagiste rue de Fontenay. Une couleur pensée pour votre teint, une coupe dessinée pour votre visage, <span class="font-script italic text-pruneLight text-xl">et ce petit supplément d'âme qui fait revenir.</span>
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <button data-rdv class="btn-gold px-7 py-4 text-[.78rem] font-semibold tracking-[.18em] uppercase transition">Réserver un moment</button>
+          <a href="#tarifs" class="group inline-flex items-center gap-3 px-2 py-4 text-[.78rem] font-semibold tracking-[.18em] uppercase">
+            Découvrir la carte <span class="inline-block transition group-hover:translate-x-1 text-laiton">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="lg:col-span-6 lg:justify-self-end reveal d3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-px bg-white/10 border border-white/10">
+          <div class="col-span-2 sm:col-span-1 bg-noir/90 px-6 py-5">
+            <span id="openBadge" class="text-[.65rem] tracking-[.2em] uppercase text-gris">Horaires</span>
+            <a href="tel:+33158642452" class="block mt-1 font-display font-bold text-xl hover:text-laiton">01 58 64 24 52</a>
+          </div>
+          <div class="bg-noir/90 px-6 py-5">
+            <span class="text-[.65rem] tracking-[.2em] uppercase text-gris">Nocturne</span>
+            <span class="block mt-1 font-display font-bold text-xl">Jeudi · 20h30</span>
+          </div>
+          <div class="bg-noir/90 px-6 py-5">
+            <span class="text-[.65rem] tracking-[.2em] uppercase text-gris">Partenaire</span>
+            <span class="block mt-1 font-display font-bold text-xl">L'Oréal Pro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a href="#experience" class="absolute bottom-6 left-1/2 -translate-x-1/2 hidden 2xl:flex flex-col items-center gap-2 text-[.6rem] tracking-[.35em] uppercase text-gris">
+    Défiler<span class="w-px h-10 bg-gradient-to-b from-laiton to-transparent"></span>
+  </a>
+</section>
+
+<!-- Bandeau -->
+<div class="bg-laiton text-noir py-3.5 overflow-hidden">
+  <div class="marquee flex gap-10 whitespace-nowrap font-display font-extrabold text-[.85rem] tracking-[.25em] uppercase w-max">
+    <span>Coloration</span><span>✦</span><span>Balayage</span><span>✦</span><span>Lissage brésilien</span><span>✦</span><span>Coupe visagiste</span><span>✦</span><span>Soin profond</span><span>✦</span><span>Coiffage cérémonie</span><span>✦</span>
+    <span>Coloration</span><span>✦</span><span>Balayage</span><span>✦</span><span>Lissage brésilien</span><span>✦</span><span>Coupe visagiste</span><span>✦</span><span>Soin profond</span><span>✦</span><span>Coiffage cérémonie</span><span>✦</span>
+  </div>
+</div>
+
+<!-- ================= EXPÉRIENCE SIGNATURE ================= -->
+<section id="experience" class="relative py-24 lg:py-32 bg-charbon overflow-hidden">
+  <div class="absolute -left-40 top-20 w-[500px] h-[500px] rounded-full bg-prune/25 blur-[120px]"></div>
+  <div class="relative max-w-7xl mx-auto px-5 grid lg:grid-cols-12 gap-14">
+    <div class="lg:col-span-5 reveal">
+      <span class="text-[.7rem] tracking-[.35em] uppercase text-laiton">L'expérience signature</span>
+      <h2 class="h-display text-5xl lg:text-6xl mt-5">Lissage<br>brésilien<br><span class="font-script normal-case italic font-medium text-pruneLight tracking-normal text-5xl lg:text-6xl">& soin profond</span></h2>
+      <p class="mt-7 text-perle leading-relaxed">Des cheveux disciplinés, brillants et faciles à coiffer pendant plusieurs semaines. Un rituel complet, du diagnostic de la fibre aux conseils d'entretien.</p>
+      <button data-rdv="Lissage brésilien – Selon la longueur" class="mt-9 btn-gold px-7 py-4 text-[.78rem] font-semibold tracking-[.18em] uppercase transition">Réserver ce soin</button>
+    </div>
+    <ol class="lg:col-span-7 grid sm:grid-cols-2 gap-px bg-white/10 border border-white/10 self-start">
+      <li class="bg-charbon p-8 reveal"><span class="font-display font-black text-laiton text-4xl">01</span><h3 class="font-display font-bold uppercase tracking-wider mt-4">Diagnostic</h3><p class="mt-2 text-gris text-[.95rem]">Nature, épaisseur et état de vos cheveux : tout commence par l'écoute.</p></li>
+      <li class="bg-charbon p-8 reveal d1"><span class="font-display font-black text-laiton text-4xl">02</span><h3 class="font-display font-bold uppercase tracking-wider mt-4">Préparation</h3><p class="mt-2 text-gris text-[.95rem]">Shampooing adapté pour ouvrir la fibre et préparer le soin.</p></li>
+      <li class="bg-charbon p-8 reveal d2"><span class="font-display font-black text-laiton text-4xl">03</span><h3 class="font-display font-bold uppercase tracking-wider mt-4">Application</h3><p class="mt-2 text-gris text-[.95rem]">Le soin est posé mèche par mèche, puis scellé au fer.</p></li>
+      <li class="bg-charbon p-8 reveal d3"><span class="font-display font-black text-laiton text-4xl">04</span><h3 class="font-display font-bold uppercase tracking-wider mt-4">Finition</h3><p class="mt-2 text-gris text-[.95rem]">Brushing, conseils d'entretien et produits adaptés pour faire durer le résultat.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= SAVOIR-FAIRE (esprit façade blanche) ================= -->
+<section class="bg-creme text-noir py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="grid lg:grid-cols-2 gap-10 items-end reveal">
+      <h2 class="h-display text-5xl lg:text-7xl">Trois<br>expertises<span class="text-prune">.</span></h2>
+      <p class="text-[#4a4a4e] text-lg max-w-lg lg:justify-self-end">Derrière notre vitrine blanche de la rue de Fontenay, une même exigence : un résultat qui vous ressemble, et qui se recoiffe facilement chez vous.</p>
+    </div>
+    <div class="mt-16 grid md:grid-cols-3 gap-6">
+      <article class="group bg-white p-9 border border-perle hover:border-prune transition reveal">
+        <div class="flex justify-between items-start"><span class="font-display font-black text-6xl text-perle group-hover:text-prune transition">01</span><span class="text-prune text-2xl transition group-hover:translate-x-1">→</span></div>
+        <h3 class="font-display font-extrabold uppercase tracking-wide text-xl mt-6">Coloration</h3>
+        <p class="mt-3 text-[#5a5a5f] leading-relaxed">Couverture des cheveux blancs, ton sur ton, changement de couleur : la nuance qui s'accorde à votre teint et à vos yeux.</p>
+      </article>
+      <article class="group bg-white p-9 border border-perle hover:border-prune transition reveal d1">
+        <div class="flex justify-between items-start"><span class="font-display font-black text-6xl text-perle group-hover:text-prune transition">02</span><span class="text-prune text-2xl transition group-hover:translate-x-1">→</span></div>
+        <h3 class="font-display font-extrabold uppercase tracking-wide text-xl mt-6">Balayage</h3>
+        <p class="mt-3 text-[#5a5a5f] leading-relaxed">Des reflets peints à main levée pour un éclat naturel, qui repousse en douceur et sans démarcation marquée.</p>
+      </article>
+      <article class="group bg-white p-9 border border-perle hover:border-prune transition reveal d2">
+        <div class="flex justify-between items-start"><span class="font-display font-black text-6xl text-perle group-hover:text-prune transition">03</span><span class="text-prune text-2xl transition group-hover:translate-x-1">→</span></div>
+        <h3 class="font-display font-extrabold uppercase tracking-wide text-xl mt-6">Coupe visagiste</h3>
+        <p class="mt-3 text-[#5a5a5f] leading-relaxed">Une coupe pensée pour la forme de votre visage et la nature de vos cheveux, quel que soit votre style.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TARIFS ================= -->
+<section id="tarifs" class="py-24 lg:py-32 bg-noir">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+      <div>
+        <span class="text-[.7rem] tracking-[.35em] uppercase text-laiton">La carte</span>
+        <h2 class="h-display text-5xl lg:text-6xl mt-4">Prestations<br>& tarifs</h2>
+      </div>
+      <p class="text-gris max-w-md">Touchez une prestation pour préparer votre demande de rendez-vous. Les prix varient selon la longueur et l'épaisseur des cheveux.</p>
+    </div>
+    <div id="tabs" class="mt-12 flex flex-wrap gap-2 reveal" role="tablist"></div>
+    <div id="priceList" class="mt-8 grid md:grid-cols-2 gap-x-14 bg-charbon border border-white/10 p-6 sm:p-10"></div>
+  </div>
+</section>
+
+<!-- ================= AVANT / APRÈS ================= -->
+<section class="py-24 lg:py-32 bg-charbon">
+  <div class="max-w-7xl mx-auto px-5 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-4 reveal">
+      <span class="text-[.7rem] tracking-[.35em] uppercase text-laiton">Transformation</span>
+      <h2 class="h-display text-5xl mt-4">Avant.<br><span class="text-laiton">Après.</span></h2>
+      <p class="mt-6 text-perle leading-relaxed">Faites glisser le curseur pour révéler la transformation : d'une base châtain éteinte à un balayage miel lumineux.</p>
+      <p class="mt-3 text-sm text-gris">Photos du salon à intégrer avec l'accord de la cliente.</p>
+    </div>
+    <div class="lg:col-span-8 reveal d1">
+      <div id="ba" class="ba relative aspect-[16/10] overflow-hidden select-none cursor-ew-resize border border-white/10" role="slider" aria-label="Comparer avant et après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+        <div id="baBefore" class="absolute inset-0" style="background:linear-gradient(160deg,#4a3a30,#2a201b 60%,#17110e)"></div>
+        <div id="baAfter" class="after absolute inset-0" style="background:linear-gradient(160deg,#f1dcb6,#c79a5b 50%,#6b4527)"></div>
+        <span class="absolute left-4 top-4 bg-noir/70 px-3 py-1.5 text-[.65rem] tracking-[.25em] uppercase">Avant</span>
+        <span class="absolute right-4 top-4 bg-laiton text-noir px-3 py-1.5 text-[.65rem] tracking-[.25em] uppercase font-semibold">Après</span>
+        <div class="handle absolute top-0 bottom-0 w-px bg-creme -translate-x-1/2">
+          <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-creme text-noir flex items-center justify-center shadow-xl text-sm font-bold">⇆</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOOKBOOK ================= -->
+<section id="lookbook" class="py-24 lg:py-32 bg-noir">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+      <div>
+        <span class="text-[.7rem] tracking-[.35em] uppercase text-laiton">Lookbook</span>
+        <h2 class="h-display text-5xl lg:text-6xl mt-4">Nos réalisations</h2>
+      </div>
+      <div id="filters" class="flex flex-wrap gap-2"></div>
+    </div>
+    <div id="looks" class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 auto-rows-[190px] sm:auto-rows-[250px] grid-flow-dense"></div>
+    <div class="mt-12 text-center">
+      <a href="https://www.instagram.com/bymarcianovincennes/" target="_blank" rel="noopener" class="inline-flex items-center gap-3 border border-white/25 px-6 py-3.5 text-[.75rem] tracking-[.18em] uppercase hover:border-laiton hover:text-laiton transition">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+        Suivre @bymarcianovincennes
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INFOS PRATIQUES ================= -->
+<section id="infos" class="bg-creme text-noir py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-5">
+    <h2 class="h-display text-5xl lg:text-7xl reveal">Venez<br>nous voir<span class="text-prune">.</span></h2>
+    <div class="mt-14 grid lg:grid-cols-3 gap-12">
+      <div class="reveal">
+        <h3 class="font-display font-extrabold uppercase tracking-[.18em] text-sm text-prune">Horaires</h3>
+        <table class="w-full mt-5 text-[.95rem]" id="hours"></table>
+        <p class="mt-4 inline-flex items-center gap-2 bg-noir text-creme px-3 py-2 text-sm"><span class="text-laiton">☾</span>Nocturne chaque jeudi jusqu'à 20h30</p>
+      </div>
+      <div class="reveal d1">
+        <h3 class="font-display font-extrabold uppercase tracking-[.18em] text-sm text-prune">Le salon</h3>
+        <!-- À VALIDER avec le salon : ajouter « Salon climatisé », « Wi-Fi », « Paiement CB »… seulement si c'est vrai -->
+        <ul class="mt-5 divide-y divide-perle border-y border-perle">
+          <li class="py-4 flex justify-between gap-4"><span class="font-medium">Produits L'Oréal Professionnel</span><span class="text-[#6a6a6f] text-sm text-right">soins et vente</span></li>
+          <li class="py-4 flex justify-between gap-4"><span class="font-medium">Conseil visagiste</span><span class="text-[#6a6a6f] text-sm text-right">avant chaque coupe</span></li>
+          <li class="py-4 flex justify-between gap-4"><span class="font-medium">Coiffures de cérémonie</span><span class="text-[#6a6a6f] text-sm text-right">sur rendez-vous</span></li>
+          <li class="py-4 flex justify-between gap-4"><span class="font-medium">Femme, homme, junior</span><span class="text-[#6a6a6f] text-sm text-right">toute la famille</span></li>
+        </ul>
+      </div>
+      <div class="reveal d2">
+        <h3 class="font-display font-extrabold uppercase tracking-[.18em] text-sm text-prune">Nous trouver</h3>
+        <address class="not-italic mt-5 text-lg leading-relaxed">111 rue de Fontenay<br>94300 Vincennes</address>
+        <a href="tel:+33158642452" class="block mt-3 font-display font-black text-3xl hover:text-prune transition">01 58 64 24 52</a>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button data-rdv class="bg-noir text-creme px-6 py-3.5 text-[.72rem] tracking-[.18em] uppercase font-semibold hover:bg-prune transition">Réserver</button>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=111+rue+de+Fontenay+94300+Vincennes" target="_blank" rel="noopener" class="border border-noir px-6 py-3.5 text-[.72rem] tracking-[.18em] uppercase font-semibold hover:bg-noir hover:text-creme transition">Itinéraire</a>
+        </div>
+      </div>
+    </div>
+    <iframe title="Plan d'accès By Marciano" loading="lazy" class="mt-14 w-full h-72 grayscale contrast-125 border border-perle reveal" src="https://maps.google.com/maps?q=111%20rue%20de%20Fontenay%2C%2094300%20Vincennes&z=16&output=embed"></iframe>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section class="relative py-24 lg:py-32 scene overflow-hidden text-center">
+  <div class="relative max-w-3xl mx-auto px-5 reveal">
+    <span class="text-[.7rem] tracking-[.35em] uppercase text-laiton">Prendre rendez-vous</span>
+    <h2 class="h-display text-5xl lg:text-7xl mt-5">Votre prochaine<br><span class="text-laiton">signature.</span></h2>
+    <div class="mt-10 flex flex-wrap justify-center gap-3">
+      <button data-rdv class="btn-gold px-8 py-4 text-[.78rem] font-semibold tracking-[.18em] uppercase transition">Réserver un moment</button>
+      <a href="tel:+33158642452" class="border border-white/30 px-8 py-4 text-[.78rem] font-semibold tracking-[.18em] uppercase hover:border-laiton hover:text-laiton transition">01 58 64 24 52</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-noir border-t border-white/10 text-gris text-sm pb-24 lg:pb-0">
+  <div class="max-w-7xl mx-auto px-5 py-10 flex flex-col md:flex-row gap-4 justify-between">
+    <span class="font-display font-extrabold tracking-[.14em] text-creme">BY MARCIANO</span>
+    <span>111 rue de Fontenay, 94300 Vincennes · <a href="tel:+33158642452" class="hover:text-laiton">01 58 64 24 52</a></span>
+    <span>© <span id="year"></span> By Marciano · Site réalisé par <a class="underline hover:text-laiton" href="https://ozvitrine.github.io/Oz-Vitrine/" target="_blank" rel="noopener">Oz-Vitrine</a></span>
+  </div>
+</footer>
+
+<!-- Barre mobile -->
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-2 text-[.72rem] font-semibold tracking-[.18em] uppercase">
+  <a href="tel:+33158642452" class="bg-charbon text-creme py-4 text-center border-t border-white/10">Appeler</a>
+  <button data-rdv class="btn-gold py-4 uppercase tracking-[.18em] font-semibold">Réserver</button>
+</div>
+
+<!-- ================= MODALE RDV ================= -->
+<dialog id="rdvModal" class="w-[min(560px,94vw)] p-0 bg-charbon text-creme border border-white/10">
+  <form id="rdvForm" class="p-7 sm:p-9" novalidate>
+    <div class="flex justify-between items-start">
+      <div>
+        <p class="text-[.65rem] tracking-[.35em] uppercase text-laiton">Demande de rendez-vous</p>
+        <h3 class="h-display text-3xl mt-2">Votre visite</h3>
+      </div>
+      <button type="button" data-close class="p-1 text-gris hover:text-creme" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="mt-7 grid gap-4 text-sm">
+      <label class="grid gap-1.5 text-perle">Prestation
+        <select id="fService" required class="bg-noir border border-white/15 px-3 py-3 text-creme focus:border-laiton outline-none"></select>
+      </label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="grid gap-1.5 text-perle">Date souhaitée
+          <input id="fDate" type="date" required class="bg-noir border border-white/15 px-3 py-3 text-creme focus:border-laiton outline-none [color-scheme:dark]">
+        </label>
+        <label class="grid gap-1.5 text-perle">Créneau
+          <select id="fSlot" required class="bg-noir border border-white/15 px-3 py-3 text-creme focus:border-laiton outline-none"><option value="">Choisir une date</option></select>
+        </label>
+      </div>
+      <p id="dateMsg" class="text-pruneLight hidden"></p>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <label class="grid gap-1.5 text-perle">Prénom et nom
+          <input id="fName" required autocomplete="name" class="bg-noir border border-white/15 px-3 py-3 text-creme focus:border-laiton outline-none">
+        </label>
+        <label class="grid gap-1.5 text-perle">Téléphone
+          <input id="fTel" type="tel" required autocomplete="tel" placeholder="06 12 34 56 78" class="bg-noir border border-white/15 px-3 py-3 text-creme placeholder:text-gris/60 focus:border-laiton outline-none">
+        </label>
+      </div>
+      <label class="grid gap-1.5 text-perle">Précisions (facultatif)
+        <textarea id="fNote" rows="2" placeholder="Longueur des cheveux, couleur actuelle, envie particulière…" class="bg-noir border border-white/15 px-3 py-3 text-creme placeholder:text-gris/60 focus:border-laiton outline-none"></textarea>
+      </label>
+    </div>
+    <p id="formErr" class="mt-3 text-sm text-pruneLight hidden">Merci de compléter la prestation, la date, le créneau, votre nom et votre téléphone.</p>
+    <button type="submit" class="mt-7 w-full btn-gold py-4 text-[.78rem] font-semibold tracking-[.18em] uppercase transition">Préparer ma demande</button>
+    <p class="mt-3 text-xs text-gris text-center">Le salon confirme chaque rendez-vous par téléphone.</p>
+  </form>
+  <div id="rdvDone" class="hidden p-7 sm:p-9">
+    <div class="w-14 h-14 rounded-full btn-gold flex items-center justify-center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg></div>
+    <h3 class="h-display text-3xl mt-6">Demande prête</h3>
+    <p class="mt-2 text-perle">Dernière étape : transmettez-la au salon, qui vous confirmera le créneau.</p>
+    <pre id="recap" class="mt-5 bg-noir border border-white/10 p-4 text-sm whitespace-pre-wrap font-sans text-perle"></pre>
+    <div class="mt-6 grid gap-3">
+      <a href="tel:+33158642452" class="btn-gold py-4 text-center text-[.78rem] font-semibold tracking-[.18em] uppercase">Appeler le salon pour confirmer</a>
+      <a id="mailBtn" class="hidden border border-white/25 py-4 text-center text-[.78rem] font-semibold tracking-[.18em] uppercase hover:border-laiton">Envoyer par e-mail</a>
+      <button type="button" id="copyBtn" class="border border-white/15 py-3 text-sm hover:border-laiton">Copier le récapitulatif</button>
+      <button type="button" data-close class="text-sm text-gris underline mt-1">Fermer</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Visionneuse lookbook -->
+<dialog id="viewer" class="w-[min(760px,94vw)] p-0 bg-charbon text-creme border border-white/10">
+  <div id="viewerImg" class="aspect-[4/5] sm:aspect-[4/3]"></div>
+  <div class="p-6 flex justify-between items-start gap-4">
+    <div><p id="viewerCat" class="text-[.65rem] tracking-[.3em] uppercase text-laiton"></p><p id="viewerTitle" class="font-display font-extrabold uppercase text-2xl mt-1"></p><p id="viewerTxt" class="text-gris mt-1 text-sm"></p></div>
+    <button data-close class="p-1" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</dialog>
+
+<script>
+/* =====================================================================
+   RÉGLAGES DU SALON — à modifier ici
+   ===================================================================== */
+const SALON_EMAIL = "";   // ex. "contact@bymarciano.fr" : affiche le bouton « Envoyer par e-mail »
+const HERO_IMG = "";      // ex. "photos/salon-nuit.jpg" : photo de fond de l'écran d'accueil
+const AVANT_IMG = "", APRES_IMG = "";   // photos du comparateur avant / après
+
+// Tarifs : remplacer null par le prix (ex. "45 €" ou "dès 60 €")
+const TARIFS = {
+  "Femme": [
+    ["Coupe, shampooing, brushing", "Cheveux courts", null],
+    ["Coupe, shampooing, brushing", "Cheveux mi-longs à longs", null],
+    ["Brushing", "Shampooing inclus", null],
+    ["Coiffage cérémonie", "Chignon, ondulations, sur rendez-vous", null],
+  ],
+  "Homme": [
+    ["Coupe homme", "Shampooing et coiffage", null],
+    ["Coupe et taille de barbe", "", null],
+    ["Coloration homme", "Couverture des cheveux blancs", null],
+  ],
+  "Enfants / Juniors": [
+    ["Coupe enfant", "Jusqu'à 10 ans", null],
+    ["Coupe junior", "De 11 à 16 ans", null],
+  ],
+  "Couleur & Lissage": [
+    ["Coloration racines", "", null],
+    ["Coloration complète", "", null],
+    ["Balayage", "Effet soleil naturel", null],
+    ["Mèches", "", null],
+    ["Patine / gloss", "Ravive et neutralise les reflets", null],
+    ["Lissage brésilien", "Selon la longueur", null],
+    ["Soin profond", "Réparation et brillance", null],
+  ],
+};
+
+// Horaires : [ouverture, fermeture] en heures décimales ; null = fermé. Index 0 = dimanche.
+const HORAIRES = [null,[9.5,19.5],[9.5,19.5],[9.5,19.5],[9.5,20.5],[9.5,19.5],[9,19]];
+const JOURS = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+
+// Lookbook : img = chemin d'une photo du salon ; vide = visuel provisoire
+const LOOKS = [
+  {cat:"Balayages", t:"Balayage miel", d:"Reflets dorés peints à main levée sur base châtain", g:"linear-gradient(160deg,#f1dcb6,#c79a5b 55%,#5b3a21)", big:true, img:""},
+  {cat:"Coupes", t:"Carré flou", d:"Coupé à hauteur de mâchoire, effilé pour le mouvement", g:"linear-gradient(160deg,#3b302b,#151110)", img:""},
+  {cat:"Lissages", t:"Lissage brésilien", d:"Longueurs disciplinées, brillance miroir", g:"linear-gradient(170deg,#2a1d18,#5a3b2b 60%,#8e6a4f)", tall:true, img:""},
+  {cat:"Coiffage", t:"Ondulations souples", d:"Brushing glamour pour une soirée", g:"linear-gradient(140deg,#e7d3c1,#b08e74)", img:""},
+  {cat:"Balayages", t:"Blond polaire", d:"Éclaircissement progressif et patine froide", g:"linear-gradient(150deg,#f5f2ec,#d9d6cf 50%,#a9a7a2)", img:""},
+  {cat:"Coupes", t:"Coupe homme dégradée", d:"Dégradé net sur les côtés, volume au-dessus", g:"linear-gradient(140deg,#5e5e63,#111)", img:""},
+  {cat:"Coiffage", t:"Chignon de mariée", d:"Bas de nuque, mèches libres autour du visage", g:"linear-gradient(160deg,#efe6dc,#cdb8a3 60%,#8f7660)", big:true, img:""},
+  {cat:"Balayages", t:"Prune profond", d:"Reflets aubergine sur base brune", g:"linear-gradient(150deg,#b36a97,#7d2a5e 50%,#2b0f20)", img:""},
+  {cat:"Balayages", t:"Cuivré lumineux", d:"Ton sur ton cuivre, reflets plus clairs aux pointes", g:"linear-gradient(150deg,#e9935a,#a4461d 60%,#5a210d)", img:""},
+  {cat:"Lissages", t:"Soin profond", d:"Fibre réparée après décoloration", g:"linear-gradient(150deg,#3a3a3e,#1c1c1f)", img:""},
+];
+
+/* ===================================================================== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const fmt = h => `${Math.floor(h)}h${String(Math.round((h%1)*60)).padStart(2,"0")}`;
+const bg = (img, g) => img ? `url('${img}') center/cover` : g;
+
+// Photos configurées
+if(HERO_IMG){ const h=$("#heroImg"); h.style.backgroundImage=`url('${HERO_IMG}')`; h.style.opacity=.55; }
+if(AVANT_IMG) $("#baBefore").style.background = bg(AVANT_IMG);
+if(APRES_IMG) $("#baAfter").style.background = bg(APRES_IMG);
+
+// En-tête qui devient opaque + barre de progression
+const onScroll = () => {
+  $("#hdr").classList.toggle("solid", scrollY > 40);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("#progress").style.transform = `scaleX(${max>0 ? scrollY/max : 0})`;
+};
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+// Halo lumineux qui suit la souris dans le hero
+$("#hero").addEventListener("pointermove", e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  $("#spot").style.setProperty("--x", (e.clientX-r.left)+"px");
+  $("#spot").style.setProperty("--y", (e.clientY-r.top)+"px");
+});
+
+// Menu mobile
+$("#burger").addEventListener("click", e => { const n=$("#mobileNav"); n.classList.toggle("hidden"); $("#hdr").classList.add("solid"); e.currentTarget.setAttribute("aria-expanded", !n.classList.contains("hidden")); });
+$$("#mobileNav a").forEach(a => a.addEventListener("click", () => $("#mobileNav").classList.add("hidden")));
+
+// Apparition au défilement
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+$$(".reveal").forEach(el => io.observe(el));
+
+// Ouvert / fermé + horaires
+function renderHours(){
+  const now = new Date(), d = now.getDay(), h = now.getHours() + now.getMinutes()/60, H = HORAIRES[d];
+  const open = H && h >= H[0] && h < H[1];
+  let label;
+  if(open) label = `<span class="text-emerald-400">●</span> Ouvert · jusqu'à ${fmt(H[1])}`;
+  else { let i=1; while(!HORAIRES[(d+i)%7]) i++; const nd=(d+i)%7;
+    label = `<span class="text-pruneLight">●</span> ` + ((H && h < H[0]) ? `Fermé · ouvre à ${fmt(H[0])}` : `Fermé · ouvre ${i===1?"demain":JOURS[nd].toLowerCase()} ${fmt(HORAIRES[nd][0])}`); }
+  $("#openBadge").innerHTML = label;
+  $("#hours").innerHTML = [1,2,3,4,5,6,0].map(i => `<tr class="border-b border-perle ${i===d?"row-today":""}"><td class="py-2.5">${JOURS[i]}${i===4?' <span class="text-xs text-prune">· nocturne</span>':""}</td><td class="py-2.5 text-right">${HORAIRES[i]?fmt(HORAIRES[i][0])+" – "+fmt(HORAIRES[i][1]):"Fermé"}</td></tr>`).join("");
+}
+renderHours(); setInterval(renderHours, 60000);
+$("#year").textContent = new Date().getFullYear();
+
+// Tarifs
+const cats = Object.keys(TARIFS);
+function renderTarifs(cat){
+  $("#tabs").innerHTML = cats.map(c => `<button role="tab" aria-selected="${c===cat}" data-cat="${c}" class="px-5 py-2.5 border border-white/20 text-[.72rem] tracking-[.16em] uppercase font-semibold transition hover:border-laiton ${c===cat?"tab-on":""}">${c}</button>`).join("");
+  $("#priceList").innerHTML = TARIFS[cat].map(([n,s,p]) => `
+    <button data-rdv="${n}${s?" – "+s:""}" class="group w-full text-left flex items-baseline gap-3 py-5 border-b border-white/10 hover:border-laiton transition">
+      <span class="flex-1"><span class="font-medium group-hover:text-laiton transition">${n}</span>${s?`<span class="block text-sm text-gris">${s}</span>`:""}</span>
+      <span class="font-display font-bold text-lg text-laiton whitespace-nowrap">${p ?? "— €"}</span>
+      <span class="text-gris group-hover:text-laiton group-hover:translate-x-1 transition" aria-hidden="true">→</span>
+    </button>`).join("");
+  $$("#tabs button").forEach(b => b.onclick = () => renderTarifs(b.dataset.cat));
+}
+renderTarifs(cats[0]);
+
+// Avant / après
+const ba = $("#ba");
+const setPos = x => { const r=ba.getBoundingClientRect(); const p=Math.max(0,Math.min(100,(x-r.left)/r.width*100)); ba.style.setProperty("--pos",p+"%"); ba.setAttribute("aria-valuenow",Math.round(p)); };
+let drag=false;
+ba.addEventListener("pointerdown", e => { drag=true; ba.setPointerCapture(e.pointerId); setPos(e.clientX); });
+ba.addEventListener("pointermove", e => { if(drag) setPos(e.clientX); });
+ba.addEventListener("pointerup", () => drag=false);
+ba.addEventListener("keydown", e => { const v=+ba.getAttribute("aria-valuenow"); if(e.key==="ArrowLeft"||e.key==="ArrowRight"){ const n=Math.max(0,Math.min(100,v+(e.key==="ArrowLeft"?-5:5))); ba.style.setProperty("--pos",n+"%"); ba.setAttribute("aria-valuenow",n); } });
+
+// Lookbook
+const lookCats = ["Tout", ...new Set(LOOKS.map(l => l.cat))];
+$("#filters").innerHTML = lookCats.map((c,i) => `<button data-f="${c}" class="px-4 py-2 border border-white/20 text-[.7rem] tracking-[.16em] uppercase transition hover:border-laiton ${i===0?"tab-on":""}">${c}</button>`).join("");
+$("#looks").innerHTML = LOOKS.map((l,i) => `
+  <button data-look="${i}" data-cat="${l.cat}" class="look group relative overflow-hidden text-left ${l.big?"col-span-2 row-span-2":""} ${l.tall?"row-span-2":""}">
+    <span class="absolute inset-0 transition duration-700 group-hover:scale-105" style="background:${bg(l.img,l.g)}"></span>
+    <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/0 to-transparent"></span>
+    <span class="absolute inset-x-0 bottom-0 h-px gold-line scale-x-0 group-hover:scale-x-100 origin-left transition duration-500"></span>
+    <span class="absolute left-4 right-4 bottom-4">
+      <span class="block text-[.6rem] tracking-[.28em] uppercase text-laiton">${l.cat}</span>
+      <span class="block font-display font-extrabold uppercase text-base sm:text-lg leading-tight">${l.t}</span>
+    </span>
+  </button>`).join("");
+$$("#filters button").forEach(b => b.onclick = () => {
+  $$("#filters button").forEach(x => x.classList.toggle("tab-on", x===b));
+  $$(".look").forEach(el => el.classList.toggle("hide", b.dataset.f!=="Tout" && el.dataset.cat!==b.dataset.f));
+});
+$$(".look").forEach(el => el.onclick = () => {
+  const l = LOOKS[el.dataset.look];
+  $("#viewerImg").style.background = bg(l.img,l.g);
+  $("#viewerCat").textContent = l.cat; $("#viewerTitle").textContent = l.t; $("#viewerTxt").textContent = l.d;
+  $("#viewer").showModal();
+});
+
+// Modale RDV
+const modal = $("#rdvModal");
+$("#fService").innerHTML = `<option value="">Choisir une prestation</option>` + cats.map(c => `<optgroup label="${c}">${TARIFS[c].map(([n,s]) => `<option>${n}${s?" – "+s:""}</option>`).join("")}</optgroup>`).join("") + `<option>Autre / conseil personnalisé</option>`;
+const iso = d => new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$("#fDate").min = iso(new Date());
+
+function openRdv(service){
+  $("#rdvForm").classList.remove("hidden"); $("#rdvDone").classList.add("hidden"); $("#formErr").classList.add("hidden");
+  if(service){ const o=[...$("#fService").options].find(o=>o.text===service); if(o) $("#fService").value=o.text; }
+  modal.showModal();
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-rdv]"); if(t){ e.preventDefault(); openRdv(t.dataset.rdv); }
+  if(e.target.closest("[data-close]")) e.target.closest("dialog").close();
+});
+$$("dialog").forEach(d => d.addEventListener("click", e => { if(e.target===d) d.close(); }));
+
+$("#fDate").addEventListener("change", () => {
+  const v=$("#fDate").value, msg=$("#dateMsg"), slot=$("#fSlot");
+  if(!v){ slot.innerHTML='<option value="">Choisir une date</option>'; return; }
+  const day=new Date(v+"T12:00").getDay(), H=HORAIRES[day];
+  if(!H){ msg.textContent="Le salon est fermé ce jour-là. Choisissez une autre date."; msg.classList.remove("hidden"); slot.innerHTML='<option value="">Fermé</option>'; return; }
+  msg.classList.add("hidden");
+  const isToday = v===iso(new Date()), nowH=new Date().getHours()+new Date().getMinutes()/60+1;
+  const opts=[]; for(let h=H[0]; h<=H[1]-1; h+=.5){ if(!isToday||h>=nowH) opts.push(`<option>${fmt(h)}</option>`); }
+  slot.innerHTML = opts.length ? '<option value="">Choisir</option>'+opts.join("") : '<option value="">Plus de créneau aujourd\'hui</option>';
+});
+
+$("#rdvForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = {s:$("#fService").value, d:$("#fDate").value, h:$("#fSlot").value, n:$("#fName").value.trim(), t:$("#fTel").value.trim(), m:$("#fNote").value.trim()};
+  if(!f.s||!f.d||!f.h||!f.n||!f.t){ $("#formErr").classList.remove("hidden"); return; }
+  const dLong = new Date(f.d+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+  const recap = `Demande de rendez-vous – By Marciano\nPrestation : ${f.s}\nDate souhaitée : ${dLong} à ${f.h}\nNom : ${f.n}\nTéléphone : ${f.t}${f.m?"\nPrécisions : "+f.m:""}`;
+  $("#recap").textContent = recap;
+  if(SALON_EMAIL){ const m=$("#mailBtn"); m.href=`mailto:${SALON_EMAIL}?subject=${encodeURIComponent("Demande de rendez-vous – "+f.s)}&body=${encodeURIComponent(recap)}`; m.classList.remove("hidden"); }
+  $("#copyBtn").onclick = () => navigator.clipboard?.writeText(recap).then(() => $("#copyBtn").textContent="Récapitulatif copié ✓");
+  $("#rdvForm").classList.add("hidden"); $("#rdvDone").classList.remove("hidden");
+});
+</script>
+</body>
+</html>

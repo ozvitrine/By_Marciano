@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>By Marciano | Salon de Coiffure Mixte & Expertise Couleur • Vincennes</title>
+    <meta name="description" content="Salon de coiffure mixte By Marciano à Vincennes. Expertise balayage, coloration sur-mesure, coupes visagistes et soins profonds dans une ambiance chaleureuse et raffinée.">
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome pour les icônes élégantes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF8F5',
+                        'cream-dark': '#F2EDE4',
+                        charcoal: '#1C1C1C',
+                        'charcoal-light': '#2E2E2E',
+                        gold: '#C5A059',
+                        'gold-light': '#D9BA7C',
+                        'gold-dark': '#A6833E',
+                        taupe: '#8C7A6B',
+                        'taupe-light': '#B5A698'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(28, 28, 28, 0.08)',
+                        'gold': '0 10px 30px -5px rgba(197, 160, 89, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles personnalisés pour les animations et finitions éditoriales */
+        body {
+            background-color: #FAF8F5;
+            color: #1C1C1C;
+            overflow-x: hidden;
+        }
+
+        /* Effet de révélation au défilement */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Dégradé Hero subtil */
+        .hero-overlay {
+            background: linear-gradient(
+                105deg,
+                rgba(28, 28, 28, 0.84) 0%,
+                rgba(28, 28, 28, 0.62) 50%,
+                rgba(28, 28, 28, 0.35) 100%
+            );
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 9999px;
+        }
+
+        /* Animation de zoom doux sur les images galerie */
+        .gallery-card:hover .gallery-img {
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- NAVIGATION STICKY TRANSPARENTE -> SOLIDE AU DÉFILEMENT                -->
+    <!-- ===================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-5 px-4 sm:px-8 lg:px-12 text-white">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex flex-col group">
+                <span class="font-serif text-2xl sm:text-3xl tracking-wider font-semibold">
+                    BY <span class="text-gold italic font-normal">Marciano</span>
+                </span>
+                <span id="nav-subtitle" class="text-[10px] uppercase tracking-[0.28em] text-white/80 transition-colors">
+                    Vincennes • Paris
+                </span>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium tracking-wide">
+                <a href="#esprit" class="nav-link hover:text-gold transition-colors">L'Esprit</a>
+                <a href="#prestations" class="nav-link hover:text-gold transition-colors">Prestations & Tarifs</a>
+                <a href="#galerie" class="nav-link hover:text-gold transition-colors">Réalisations</a>
+                <a href="#avis" class="nav-link hover:text-gold transition-colors">Le Salon & Avis</a>
+                <a href="#contact" class="nav-link hover:text-gold transition-colors">Contact & RDV</a>
+            </nav>
+
+            <!-- Actions Desktop -->
+            <div class="hidden sm:flex items-center space-x-4">
+                <a href="https://www.instagram.com/bymarcianovincennes" target="_blank" rel="noopener noreferrer" aria-label="Instagram By Marciano" class="w-10 h-10 rounded-full border border-current/25 flex items-center justify-center hover:border-gold hover:text-gold transition-all">
+                    <i class="fa-brands fa-instagram text-base"></i>
+                </a>
+                <button onclick="openBookingModal()" class="bg-gold hover:bg-gold-dark text-white px-6 py-2.5 rounded-full text-sm font-medium tracking-wide shadow-gold transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                    Prendre rendez-vous
+                </button>
+            </div>
+
+            <!-- Bouton Menu Mobile -->
+            <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="lg:hidden p-2.5 rounded-xl border border-current/20 hover:border-gold transition-colors">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-4 bg-cream text-charcoal rounded-2xl shadow-2xl border border-taupe/15 p-6 mx-auto max-w-lg">
+            <nav class="flex flex-col space-y-4 text-base font-medium">
+                <a href="#esprit" onclick="closeMobileMenu()" class="py-2 border-b border-taupe/10 hover:text-gold transition-colors">L'Esprit</a>
+                <a href="#prestations" onclick="closeMobileMenu()" class="py-2 border-b border-taupe/10 hover:text-gold transition-colors">Prestations & Tarifs</a>
+                <a href="#galerie" onclick="closeMobileMenu()" class="py-2 border-b border-taupe/10 hover:text-gold transition-colors">Réalisations</a>
+                <a href="#avis" onclick="closeMobileMenu()" class="py-2 border-b border-taupe/10 hover:text-gold transition-colors">Le Salon & Avis</a>
+                <a href="#contact" onclick="closeMobileMenu()" class="py-2 hover:text-gold transition-colors">Contact & RDV</a>
+                <div class="pt-3 flex flex-col sm:flex-row gap-3">
+                    <button onclick="closeMobileMenu(); openBookingModal();" class="w-full bg-gold text-white py-3 rounded-full font-medium text-center shadow-gold">
+                        Réserver en ligne
+                    </button>
+                    <a href="https://www.instagram.com/bymarcianovincennes" target="_blank" rel="noopener noreferrer" class="w-full border border-charcoal/20 py-3 rounded-full font-medium text-center flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-instagram text-gold"></i> @bymarcianovincennes
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION HERO PLEIN ÉCRAN                                              -->
+    <!-- ===================================================================== -->
+    <section class="relative min-h-screen flex items-center pt-24 pb-16 px-4 sm:px-8 lg:px-12 overflow-hidden">
+        <!-- Image d'arrière-plan avec fallback élégant -->
+        <div class="absolute inset-0 z-0 bg-charcoal">
+            <img 
+                src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2000&q=80" 
+                alt="Intérieur chaleureux et contemporain du salon de coiffure By Marciano" 
+                class="w-full h-full object-cover object-center scale-105 animate-[pulse_20s_ease-in-out_infinite_alternate]"
+                onerror="this.style.display='none'"
+            >
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <!-- Contenu Hero -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full">
+            <div class="max-w-3xl text-white">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                    <span class="text-xs sm:text-sm uppercase tracking-[0.18em] text-cream font-medium">
+                        Salon de Coiffure Mixte • Expertise Couleur & Soin
+                    </span>
+                </div>
+
+                <!-- Titre Principal -->
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.12] tracking-tight mb-6">
+                    L'art de révéler votre style, <span class="italic text-gold-light font-normal">sur-mesure.</span>
+                </h1>
+
+                <!-- Sous-titre -->
+                <p class="text-base sm:text-lg md:text-xl text-cream/85 font-light leading-relaxed mb-10 max-w-2xl">
+                    Au cœur de Vincennes, notre maison conjugue écoute attentive, diagnostic visagiste personnalisé et haute technicité — des balayages lumineux aux soins capillaires profonds.
+                </p>
+
+                <!-- Boutons d'action -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                    <button onclick="openBookingModal()" class="bg-gold hover:bg-gold-dark text-white px-8 py-4 rounded-full font-medium text-base tracking-wide shadow-gold transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3 cursor-pointer">
+                        <span>Prendre rendez-vous</span>
+                        <i class="fa-regular fa-calendar-check"></i>
+                    </button>
+                    <a href="#prestations" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-8 py-4 rounded-full font-medium text-base tracking-wide transition-all flex items-center justify-center gap-3">
+                        <span>Découvrir nos prestations</span>
+                        <i class="fa-solid fa-arrow-down text-xs text-gold-light"></i>
+                    </a>
+                </div>
+
+                <!-- Indicateurs de confiance -->
+                <div class="mt-14 pt-8 border-t border-white/15 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl">
+                    <div>
+                        <div class="flex items-center gap-1.5 text-gold text-lg sm:text-xl font-serif font-semibold">
+                            <span>4.3/5</span>
+                            <i class="fa-solid fa-star text-xs"></i>
+                        </div>
+                        <p class="text-xs sm:text-sm text-cream/70 mt-1">Avis vérifiés Google</p>
+                    </div>
+                    <div>
+                        <div class="text-gold text-lg sm:text-xl font-serif font-semibold">100%</div>
+                        <p class="text-xs sm:text-sm text-cream/70 mt-1">Diagnostic sur-mesure</p>
+                    </div>
+                    <div>
+                        <div class="text-gold text-lg sm:text-xl font-serif font-semibold">Vincennes</div>
+                        <p class="text-xs sm:text-sm text-cream/70 mt-1">Proche Métro & RER</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION L'ESPRIT & SAVOIR-FAIRE                                       -->
+    <!-- ===================================================================== -->
+    <section id="esprit" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-cream">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Colonne Visuels Éditoriaux -->
+                <div class="lg:col-span-6 relative reveal">
+                    <div class="relative rounded-3xl overflow-hidden shadow-soft aspect-[4/5] bg-cream-dark">
+                        <img 
+                            src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1200&q=80" 
+                            alt="Coiffage et précision chez By Marciano" 
+                            class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/800x1000/F2EDE4/8C7A6B?text=L%27Esprit+By+Marciano'"
+                        >
+                    </div>
+                    <!-- Carte flottante signature -->
+                    <div class="hidden sm:block absolute -bottom-8 -right-6 bg-charcoal text-cream p-7 rounded-2xl shadow-2xl max-w-xs border border-gold/25">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-10 h-10 rounded-full bg-gold/20 text-gold flex items-center justify-center">
+                                <i class="fa-solid fa-scissors"></i>
+                            </span>
+                            <span class="font-serif italic text-lg text-gold-light">Maison de quartier</span>
+                        </div>
+                        <p class="text-sm text-cream/80 leading-relaxed">
+                            « Chaque chevelure possède sa propre signature. Notre rôle est de sublimer votre nature sans jamais la dénaturer. »
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Colonne Philosophie -->
+                <div class="lg:col-span-6 reveal">
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold block mb-3">
+                        L'Esprit & Savoir-Faire
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal font-medium leading-tight mb-6">
+                        Une parenthèse chaleureuse dédiée à la beauté de vos cheveux.
+                    </h2>
+                    <p class="text-charcoal/75 text-base sm:text-lg leading-relaxed mb-6">
+                        Pensé comme un appartement parisien lumineux et accueillant, le salon <strong>By Marciano</strong> cultive l'art du conseil authentique et de la proximité. Ici, pas de prestations standardisées : chaque rendez-vous débute par un échange approfondi autour d'un café ou d'un thé.
+                    </p>
+                    <p class="text-charcoal/75 text-base leading-relaxed mb-10">
+                        Que vous souhaitiez un balayage fondu ultra-naturel, une coupe structurée facile à recoiffer au quotidien ou un protocole de soin régénérant, notre équipe sélectionne des formules haute performance respectueuses de la fibre capillaire.
+                    </p>
+
+                    <!-- 3 Piliers -->
+                    <div class="grid sm:grid-cols-3 gap-6 pt-6 border-t border-taupe/20">
+                        <div>
+                            <div class="w-11 h-11 rounded-2xl bg-cream-dark text-gold flex items-center justify-center mb-3">
+                                <i class="fa-regular fa-compass text-lg"></i>
+                            </div>
+                            <h3 class="font-serif text-lg font-semibold text-charcoal mb-1">Conseil Visagiste</h3>
+                            <p class="text-sm text-charcoal/70 leading-relaxed">Étude de la morphologie, de la carnation et de la texture.</p>
+                        </div>
+                        <div>
+                            <div class="w-11 h-11 rounded-2xl bg-cream-dark text-gold flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                            </div>
+                            <h3 class="font-serif text-lg font-semibold text-charcoal mb-1">Maîtrise Couleur</h3>
+                            <p class="text-sm text-charcoal/70 leading-relaxed">Balayages sur-mesure, gloss brillance et nuances lumineuses.</p>
+                        </div>
+                        <div>
+                            <div class="w-11 h-11 rounded-2xl bg-cream-dark text-gold flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-leaf text-lg"></i>
+                            </div>
+                            <h3 class="font-serif text-lg font-semibold text-charcoal mb-1">Soins Profonds</h3>
+                            <p class="text-sm text-charcoal/70 leading-relaxed">Rituels kératine, botox capillaire et nutrition intense.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION PRESTATIONS & TARIFS (ONGLETS INTERACTIFS)                    -->
+    <!-- ===================================================================== -->
+    <section id="prestations" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-cream-dark/60 border-y border-taupe/15">
+        <div class="max-w-6xl mx-auto">
+            <!-- En-tête de section -->
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold block mb-3">
+                    Carte des Services
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal font-medium mb-4">
+                    Prestations & Tarifs
+                </h2>
+                <p class="text-charcoal/70 text-base">
+                    Tous nos forfaits incluent un diagnostic personnalisé, un shampoing traitant accompagné d'un massage crânien relaxant et le coiffage.
+                </p>
+            </div>
+
+            <!-- Onglets Catégories -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 reveal" role="tablist">
+                <button onclick="filterServices('coupes')" id="tab-coupes" class="service-tab active px-5 py-3 rounded-full text-sm font-medium transition-all bg-charcoal text-white shadow-md cursor-pointer">
+                    Coupes & Coiffages
+                </button>
+                <button onclick="filterServices('couleurs')" id="tab-couleurs" class="service-tab px-5 py-3 rounded-full text-sm font-medium transition-all bg-white text-charcoal hover:bg-gold/10 border border-taupe/20 cursor-pointer">
+                    Balayages & Colorations
+                </button>
+                <button onclick="filterServices('soins')" id="tab-soins" class="service-tab px-5 py-3 rounded-full text-sm font-medium transition-all bg-white text-charcoal hover:bg-gold/10 border border-taupe/20 cursor-pointer">
+                    Soins Profonds & Lissages
+                </button>
+                <button onclick="filterServices('evenementiel')" id="tab-evenementiel" class="service-tab px-5 py-3 rounded-full text-sm font-medium transition-all bg-white text-charcoal hover:bg-gold/10 border border-taupe/20 cursor-pointer">
+                    Événementiel & Mariage
+                </button>
+            </div>
+
+            <!-- Conteneur des cartes de prestations (généré dynamiquement via JS) -->
+            <div id="services-grid" class="grid md:grid-cols-2 gap-6 reveal">
+                <!-- Rempli par JavaScript -->
+            </div>
+
+            <!-- Note informative tarifs -->
+            <div class="mt-10 text-center text-xs sm:text-sm text-taupe flex flex-col sm:flex-row items-center justify-center gap-2">
+                <i class="fa-solid fa-circle-info text-gold"></i>
+                <span>Les tarifs techniques peuvent varier selon la longueur et l'épaisseur de la chevelure. Devis précis établi avant chaque prestation.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION GALERIE / LOOKBOOK (ESPRIT INSTAGRAM)                         -->
+    <!-- ===================================================================== -->
+    <section id="galerie" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-cream">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold block mb-3">
+                        Lookbook & Inspirations
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal font-medium">
+                        Nos Réalisations
+                    </h2>
+                </div>
+
+                <!-- Filtres Galerie -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterGallery('all')" class="gallery-filter active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-gold text-white transition-all cursor-pointer" data-filter="all">
+                        Tout voir
+                    </button>
+                    <button onclick="filterGallery('balayage')" class="gallery-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cream-dark text-charcoal hover:bg-gold/15 transition-all cursor-pointer" data-filter="balayage">
+                        Balayage Lumineux
+                    </button>
+                    <button onclick="filterGallery('coupe')" class="gallery-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cream-dark text-charcoal hover:bg-gold/15 transition-all cursor-pointer" data-filter="coupe">
+                        Coupe Structurée
+                    </button>
+                    <button onclick="filterGallery('brushing')" class="gallery-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cream-dark text-charcoal hover:bg-gold/15 transition-all cursor-pointer" data-filter="brushing">
+                        Brushing & Soin
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grille Lookbook -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- Carte 1 -->
+                <div class="gallery-item gallery-card group relative rounded-2xl overflow-hidden shadow-soft bg-cream-dark aspect-[4/5]" data-category="balayage">
+                    <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80" alt="Balayage miel lumineux et ondulations souples" class="gallery-img w-full h-full object-cover transition-transform duration-700" onerror="this.src='https://placehold.co/600x750/F2EDE4/1C1C1C?text=Balayage+Miel'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs uppercase tracking-widest text-gold-light font-semibold mb-1">Balayage Lumineux</span>
+                        <h3 class="font-serif text-xl mb-2">Signature Miel & Gloss</h3>
+                        <p class="text-xs text-cream/80 mb-4">Fondus racines naturel et patine dorée haute brillance.</p>
+                        <button onclick="openBookingModal('Balayage Signature & Patine')" class="self-start text-xs font-medium bg-white/20 hover:bg-gold backdrop-blur-md px-4 py-2 rounded-full transition-colors cursor-pointer">
+                            Réserver ce look →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Carte 2 -->
+                <div class="gallery-item gallery-card group relative rounded-2xl overflow-hidden shadow-soft bg-cream-dark aspect-[4/5]" data-category="coupe">
+                    <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80" alt="Carré structuré parisien" class="gallery-img w-full h-full object-cover transition-transform duration-700" onerror="this.src='https://placehold.co/600x750/F2EDE4/1C1C1C?text=Carr%C3%A9+Parisien'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs uppercase tracking-widest text-gold-light font-semibold mb-1">Coupe Structurée</span>
+                        <h3 class="font-serif text-xl mb-2">Carré Flou Parisien</h3>
+                        <p class="text-xs text-cream/80 mb-4">Ligne précise effilée sur pointes pour un mouvement naturel.</p>
+                        <button onclick="openBookingModal('Shampoing, Coupe & Brushing (Femme)')" class="self-start text-xs font-medium bg-white/20 hover:bg-gold backdrop-blur-md px-4 py-2 rounded-full transition-colors cursor-pointer">
+                            Réserver ce look →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Carte 3 -->
+                <div class="gallery-item gallery-card group relative rounded-2xl overflow-hidden shadow-soft bg-cream-dark aspect-[4/5]" data-category="brushing">
+                    <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=80" alt="Brushing souple et soin brillance" class="gallery-img w-full h-full object-cover transition-transform duration-700" onerror="this.src='https://placehold.co/600x750/F2EDE4/1C1C1C?text=Soin+Brillance'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs uppercase tracking-widest text-gold-light font-semibold mb-1">Brushing & Soin</span>
+                        <h3 class="font-serif text-xl mb-2">Rituel Miroir & Volume</h3>
+                        <p class="text-xs text-cream/80 mb-4">Soin profond kératine suivi d'un brushing aérien longue tenue.</p>
+                        <button onclick="openBookingModal('Soin Botox Capillaire Régénérant')" class="self-start text-xs font-medium bg-white/20 hover:bg-gold backdrop-blur-md px-4 py-2 rounded-full transition-colors cursor-pointer">
+                            Réserver ce soin →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Carte 4 -->
+                <div class="gallery-item gallery-card group relative rounded-2xl overflow-hidden shadow-soft bg-cream-dark aspect-[4/5]" data-category="coupe">
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=80" alt="Coupe homme moderne et taille de barbe" class="gallery-img w-full h-full object-cover transition-transform duration-700" onerror="this.src='https://placehold.co/600x750/F2EDE4/1C1C1C?text=Coupe+Homme'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs uppercase tracking-widest text-gold-light font-semibold mb-1">Coupe Homme</span>
+                        <h3 class="font-serif text-xl mb-2">Coupe Ciseaux & Dégradé</h3>
+                        <p class="text-xs text-cream/80 mb-4">Travail sur-mesure aux ciseaux et finitions soignées.</p>
+                        <button onclick="openBookingModal('Coupe Homme & Coiffage')" class="self-start text-xs font-medium bg-white/20 hover:bg-gold backdrop-blur-md px-4 py-2 rounded-full transition-colors cursor-pointer">
+                            Réserver ce look →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Carte 5 -->
+                <div class="gallery-item gallery-card group relative rounded-2xl overflow-hidden shadow-soft bg-cream-dark aspect-[4/5]" data-category="balayage">
+                    <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=80" alt="Ombré hair blond froid" class="gallery-img w-full h-full object-cover transition-transform duration-700" onerror="this.src='https://placehold.co/600x750/F2EDE4/1C1C1C?text=Blond+Polaire'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs uppercase tracking-widest text-gold-light font-semibold mb-1">Balayage Lumineux</span>
+                        <h3 class="font-serif text-xl mb-2">Ombré Blond Beige</h3>
+                        <p class="text-xs text-cream/80 mb-4">Éclaircissement progressif protégé par soin reconstructeur.</p>
+                        <button onclick="openBookingModal('Balayage Signature & Patine')" class="self-start text-xs font-medium bg-white/20 hover:bg-gold backdrop-blur-md px-4 py-2 rounded-full transition-colors cursor-pointer">
+                            Réserver ce look →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Carte 6 -->
+                <div class="gallery-item gallery-card group relative rounded-2xl overflow-hidden shadow-soft bg-cream-dark aspect-[4/5]" data-category="brushing">
+                    <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=900&q=80" alt="Wavy glamour et brillance" class="gallery-img w-full h-full object-cover transition-transform duration-700" onerror="this.src='https://placehold.co/600x750/F2EDE4/1C1C1C?text=Wavy+Glamour'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs uppercase tracking-widest text-gold-light font-semibold mb-1">Brushing & Soin</span>
+                        <h3 class="font-serif text-xl mb-2">Wavy Souple & Gloss</h3>
+                        <p class="text-xs text-cream/80 mb-4">Brillance effet soie et ondulations naturelles longue durée.</p>
+                        <button onclick="openBookingModal('Brushing Signature')" class="self-start text-xs font-medium bg-white/20 hover:bg-gold backdrop-blur-md px-4 py-2 rounded-full transition-colors cursor-pointer">
+                            Réserver ce look →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bannière Instagram -->
+            <div class="mt-14 bg-charcoal text-cream rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl reveal">
+                <div class="flex items-center gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-gold-dark via-gold to-gold-light text-charcoal flex items-center justify-center shrink-0 text-2xl">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-medium">Suivez l'actualité du salon au quotidien</h3>
+                        <p class="text-sm text-cream/75 mt-1">Avant/après, conseils d'entretien et disponibilités de dernière minute sur <span class="text-gold-light">@bymarcianovincennes</span></p>
+                    </div>
+                </div>
+                <a href="https://www.instagram.com/bymarcianovincennes" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto text-center bg-cream text-charcoal hover:bg-gold hover:text-white px-7 py-3.5 rounded-full font-medium text-sm transition-all shrink-0">
+                    Voir notre Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION AVIS CLIENTS & INFOS PRATIQUES                                -->
+    <!-- ===================================================================== -->
+    <section id="avis" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-cream-dark/70 border-t border-taupe/15">
+        <div class="max-w-7xl mx-auto">
+            <!-- En-tête Avis -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold block mb-3">
+                        Témoignages & Expérience
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal font-medium">
+                        Ce que disent nos clients
+                    </h2>
+                </div>
+                <!-- Badge Note Google -->
+                <div class="bg-white px-6 py-4 rounded-2xl shadow-soft border border-taupe/15 flex items-center gap-4 self-start md:self-auto">
+                    <div class="w-11 h-11 rounded-full bg-cream flex items-center justify-center text-gold font-bold text-lg">
+                        G
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-serif text-2xl font-bold text-charcoal">4.3 / 5</span>
+                            <div class="flex text-gold text-sm">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-taupe">Note moyenne sur Google Maps • By Marciano</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille Témoignages -->
+            <div class="grid md:grid-cols-3 gap-6 mb-20 reveal">
+                <!-- Avis 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-soft border border-taupe/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-gold text-xs gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-charcoal/80 text-sm sm:text-base leading-relaxed italic mb-6">
+                            « Un accueil chaleureux et une vraie écoute dès l'arrivée. Mon balayage est ultra lumineux et naturel, exactement ce que j'avais demandé. Je recommande les yeux fermés ! »
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-taupe/10">
+                        <div class="w-10 h-10 rounded-full bg-cream-dark text-charcoal font-serif font-semibold flex items-center justify-center">CL</div>
+                        <div>
+                            <p class="text-sm font-semibold text-charcoal">Camille L.</p>
+                            <p class="text-xs text-taupe">Balayage & Coupe • Vincennes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avis 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-soft border border-taupe/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-gold text-xs gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-charcoal/80 text-sm sm:text-base leading-relaxed italic mb-6">
+                            « Salon magnifique, propre et apaisant. L'équipe prend vraiment le temps de conseiller selon la nature du cheveu. Le massage au bac est un pur moment de détente. »
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-taupe/10">
+                        <div class="w-10 h-10 rounded-full bg-cream-dark text-charcoal font-serif font-semibold flex items-center justify-center">SM</div>
+                        <div>
+                            <p class="text-sm font-semibold text-charcoal">Sophie M.</p>
+                            <p class="text-xs text-taupe">Soin Profond & Brushing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avis 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-soft border border-taupe/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-gold text-xs gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-charcoal/80 text-sm sm:text-base leading-relaxed italic mb-6">
+                            « Mon adresse incontournable à Vincennes pour ma coupe homme. Précision aux ciseaux, ponctualité et ambiance conviviale sans chichi. Toujours impeccable. »
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-taupe/10">
+                        <div class="w-10 h-10 rounded-full bg-cream-dark text-charcoal font-serif font-semibold flex items-center justify-center">TD</div>
+                        <div>
+                            <p class="text-sm font-semibold text-charcoal">Thomas D.</p>
+                            <p class="text-xs text-taupe">Coupe Homme • Client régulier</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloc Infos Pratiques & Contact -->
+            <div id="contact" class="grid lg:grid-cols-12 gap-8 items-stretch reveal">
+                
+                <!-- Carte Horaires & Accès -->
+                <div class="lg:col-span-6 bg-charcoal text-cream rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.25em] text-gold-light font-semibold block mb-2">
+                            Informations Pratiques
+                        </span>
+                        <h3 class="font-serif text-3xl font-medium mb-6">Nous rendre visite</h3>
+
+                        <!-- Adresse & Téléphone -->
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-white">Salon By Marciano — Vincennes</p>
+                                    <p class="text-sm text-cream/75">Centre-ville, 94300 Vincennes (Proche Métro Ligne 1 & RER A)</p>
+                                    <a href="https://www.google.com/maps/search/?api=1&query=By+Marciano+Vincennes" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-gold-light hover:underline mt-1.5">
+                                        <span>Ouvrir l'itinéraire sur Google Maps</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 text-gold flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-white">Téléphone & Renseignements</p>
+                                    <a href="tel:+33143280000" class="text-base text-gold-light hover:underline font-medium">
+                                        01 43 28 00 00
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Horaires détaillés -->
+                        <div class="bg-white/5 rounded-2xl p-5 border border-white/10">
+                            <h4 class="text-xs uppercase tracking-widest text-gold-light font-semibold mb-3 flex items-center gap-2">
+                                <i class="fa-regular fa-clock"></i> Horaires d'ouverture
+                            </h4>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex justify-between text-cream/80">
+                                    <span>Lundi</span>
+                                    <span>10h00 – 19h00</span>
+                                </li>
+                                <li class="flex justify-between text-cream/80">
+                                    <span>Mardi & Mercredi</span>
+                                    <span>09h30 – 19h30</span>
+                                </li>
+                                <li class="flex justify-between text-gold-light font-medium">
+                                    <span>Jeudi (Nocturne)</span>
+                                    <span>09h30 – 21h00</span>
+                                </li>
+                                <li class="flex justify-between text-cream/80">
+                                    <span>Vendredi</span>
+                                    <span>09h30 – 19h30</span>
+                                </li>
+                                <li class="flex justify-between text-cream/80">
+                                    <span>Samedi</span>
+                                    <span>09h00 – 19h00</span>
+                                </li>
+                                <li class="flex justify-between text-cream/45 pt-1 border-t border-white/10">
+                                    <span>Dimanche</span>
+                                    <span>Fermé</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <button onclick="openBookingModal()" class="w-full bg-gold hover:bg-gold-dark text-white py-4 rounded-full font-medium tracking-wide shadow-gold transition-all cursor-pointer">
+                            Réserver un créneau maintenant
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Formulaire de Contact / Diagnostic -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-8 sm:p-10 shadow-soft border border-taupe/15 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold block mb-2">
+                            Une question ? Un devis couleur ?
+                        </span>
+                        <h3 class="font-serif text-3xl text-charcoal font-medium mb-3">Écrivez-nous</h3>
+                        <p class="text-sm text-charcoal/70 mb-6">
+                            Besoin d'un conseil avant de réserver un balayage ou un lissage ? Laissez-nous un message, notre équipe vous répond rapidement.
+                        </p>
+
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Nom complet *</label>
+                                    <input type="text" id="contact-name" required placeholder="Ex: Marie Laurent" class="w-full px-4 py-3 rounded-xl bg-cream border border-taupe/25 focus:border-gold focus:outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="contact-phone" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Téléphone *</label>
+                                    <input type="tel" id="contact-phone" required placeholder="06 12 34 56 78" class="w-full px-4 py-3 rounded-xl bg-cream border border-taupe/25 focus:border-gold focus:outline-none text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="contact-subject" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Objet de votre demande</label>
+                                <select id="contact-subject" class="w-full px-4 py-3 rounded-xl bg-cream border border-taupe/25 focus:border-gold focus:outline-none text-sm">
+                                    <option value="Renseignement Balayage / Couleur">Renseignement Balayage / Couleur</option>
+                                    <option value="Diagnostic Soin Profond / Lissage">Diagnostic Soin Profond / Lissage</option>
+                                    <option value="Prestation Mariage / Événement">Prestation Mariage / Événement</option>
+                                    <option value="Autre demande">Autre demande</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Votre message *</label>
+                                <textarea id="contact-message" rows="4" required placeholder="Décrivez votre nature de cheveux ou vos envies..." class="w-full px-4 py-3 rounded-xl bg-cream border border-taupe/25 focus:border-gold focus:outline-none text-sm resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-charcoal hover:bg-charcoal-light text-white py-3.5 rounded-full font-medium text-sm tracking-wide transition-all cursor-pointer">
+                                Envoyer mon message
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Encart Accès rapide -->
+                    <div class="mt-6 pt-5 border-t border-taupe/15 flex items-center justify-between text-xs text-taupe">
+                        <span><i class="fa-solid fa-train-subway text-gold mr-1.5"></i> Métro Ligne 1 (Château de Vincennes / Bérault)</span>
+                        <span><i class="fa-solid fa-square-parking text-gold mr-1.5"></i> Parking Centre</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-charcoal text-cream/80 py-14 px-4 sm:px-8 lg:px-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="text-center md:text-left">
+                <a href="#" class="font-serif text-2xl text-white tracking-wider font-semibold">
+                    BY <span class="text-gold italic font-normal">Marciano</span>
+                </a>
+                <p class="text-xs text-cream/60 mt-2">
+                    Salon de Coiffure Mixte • Expertise Couleur, Balayage & Soins Capillaires à Vincennes.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-widest">
+                <a href="#esprit" class="hover:text-gold transition-colors">L'Esprit</a>
+                <a href="#prestations" class="hover:text-gold transition-colors">Tarifs</a>
+                <a href="#galerie" class="hover:text-gold transition-colors">Réalisations</a>
+                <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="https://www.instagram.com/bymarcianovincennes" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold text-white flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=By+Marciano+Vincennes" target="_blank" rel="noopener noreferrer" aria-label="Google Maps" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-location-dot"></i>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-white/10 text-center text-xs text-cream/45">
+            © 2026 By Marciano Vincennes. Tous droits réservés.
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE INTERACTIVE DE PRISE DE RENDEZ-VOUS                            -->
+    <!-- ===================================================================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/75 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-cream w-full max-w-xl rounded-3xl shadow-2xl border border-taupe/20 overflow-hidden my-8 animate-[fadeIn_0.25s_ease-out]">
+            
+            <!-- En-tête Modale -->
+            <div class="bg-charcoal text-cream px-6 sm:px-8 py-6 flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-gold-light block">Réservation en ligne</span>
+                    <h3 class="font-serif text-2xl font-medium">Prendre rendez-vous</h3>
+                </div>
+                <button onclick="closeBookingModal()" aria-label="Fermer" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Corps Formulaire de Réservation -->
+            <div id="booking-form-container" class="p-6 sm:p-8">
+                <form id="booking-form" onsubmit="confirmBooking(event)" class="space-y-5">
+                    
+                    <!-- Choix Prestation -->
+                    <div>
+                        <label for="booking-service" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">
+                            1. Choisissez votre prestation *
+                        </label>
+                        <select id="booking-service" required class="w-full px-4 py-3 rounded-xl bg-white border border-taupe/25 focus:border-gold focus:outline-none text-sm font-medium text-charcoal">
+                            <optgroup label="Coupes & Coiffages">
+                                <option value="Shampoing, Coupe & Brushing (Femme) — 58€">Shampoing, Coupe & Brushing (Femme) — 58€ (1h)</option>
+                                <option value="Coupe Homme & Coiffage — 32€">Coupe Homme & Coiffage — 32€ (45 min)</option>
+                                <option value="Brushing Signature — 38€">Brushing Signature — 38€ (45 min)</option>
+                                <option value="Coupe Transformation & Diagnostic — 68€">Coupe Transformation & Diagnostic — 68€ (1h15)</option>
+                            </optgroup>
+                            <optgroup label="Balayages & Colorations">
+                                <option value="Balayage Signature & Patine — 135€">Balayage Signature & Patine — 135€ (2h30)</option>
+                                <option value="Coloration Racines & Gloss — 75€">Coloration Racines & Gloss — 75€ (1h30)</option>
+                                <option value="Patine / Gloss Correcteur — 48€">Patine / Gloss Correcteur — 48€ (45 min)</option>
+                                <option value="Ombré Hair Sur-Mesure — 155€">Ombré Hair Sur-Mesure — 155€ (3h)</option>
+                            </optgroup>
+                            <optgroup label="Soins Profonds & Lissages">
+                                <option value="Soin Botox Capillaire Régénérant — 65€">Soin Botox Capillaire Régénérant — 65€ (1h)</option>
+                                <option value="Rituel Kératine Intense — 55€">Rituel Kératine Intense — 55€ (45 min)</option>
+                                <option value="Lissage Français / Tanin — dès 180€">Lissage Français / Tanin — dès 180€ (3h)</option>
+                            </optgroup>
+                            <optgroup label="Événementiel">
+                                <option value="Chignon & Coiffure de Soirée — 75€">Chignon & Coiffure de Soirée — 75€ (1h)</option>
+                                <option value="Forfait Mariée (Essai + Jour J) — 190€">Forfait Mariée (Essai + Jour J) — 190€</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <!-- Choix Styliste -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">
+                            2. Votre coiffeur / coloriste
+                        </label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="stylist" value="Sans préférence" checked class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-white border border-taupe/25 peer-checked:border-gold peer-checked:bg-gold/10 text-center transition-all">
+                                    <p class="text-xs font-semibold text-charcoal">Sans préférence</p>
+                                    <p class="text-[11px] text-taupe">Premier dispo</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="stylist" value="Marciano (Directeur Artistique)" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-white border border-taupe/25 peer-checked:border-gold peer-checked:bg-gold/10 text-center transition-all">
+                                    <p class="text-xs font-semibold text-charcoal">Marciano</p>
+                                    <p class="text-[11px] text-taupe">Coupe & Couleur</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="stylist" value="Léa (Experte Balayage)" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-white border border-taupe/25 peer-checked:border-gold peer-checked:bg-gold/10 text-center transition-all">
+                                    <p class="text-xs font-semibold text-charcoal">Léa</p>
+                                    <p class="text-[11px] text-taupe">Balayage & Soin</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Date & Créneau horaire -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="booking-date" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">
+                                3. Date souhaitée *
+                            </label>
+                            <input type="date" id="booking-date" required class="w-full px-4 py-3 rounded-xl bg-white border border-taupe/25 focus:border-gold focus:outline-none text-sm text-charcoal">
+                        </div>
+                        <div>
+                            <label for="booking-time" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">
+                                4. Créneau horaire *
+                            </label>
+                            <select id="booking-time" required class="w-full px-4 py-3 rounded-xl bg-white border border-taupe/25 focus:border-gold focus:outline-none text-sm text-charcoal">
+                                <option value="09:30">09:30</option>
+                                <option value="10:30">10:30</option>
+                                <option value="11:30">11:30</option>
+                                <option value="14:00" selected>14:00</option>
+                                <option value="15:30">15:30</option>
+                                <option value="17:00">17:00</option>
+                                <option value="18:30">18:30 (Nocturne Jeudi)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Coordonnées client -->
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-taupe/15">
+                        <div>
+                            <label for="booking-client-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Votre nom *</label>
+                            <input type="text" id="booking-client-name" required placeholder="Prénom & Nom" class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/25 focus:border-gold focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label for="booking-client-phone" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Téléphone (SMS rappel) *</label>
+                            <input type="tel" id="booking-client-phone" required placeholder="06 00 00 00 00" class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/25 focus:border-gold focus:outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gold hover:bg-gold-dark text-white py-4 rounded-full font-medium tracking-wide shadow-gold transition-all cursor-pointer mt-2">
+                        Confirmer mon rendez-vous
+                    </button>
+                </form>
+            </div>
+
+            <!-- Écran de Confirmation Instantanée -->
+            <div id="booking-confirmation" class="hidden p-8 text-center">
+                <div class="w-16 h-16 rounded-full bg-gold/15 text-gold flex items-center justify-center mx-auto mb-5 text-3xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 class="font-serif text-3xl text-charcoal font-medium mb-2">Rendez-vous confirmé !</h4>
+                <p class="text-sm text-charcoal/70 mb-6">
+                    Merci <strong id="conf-name" class="text-charcoal"></strong>, votre créneau est réservé chez <strong>By Marciano Vincennes</strong>. Un SMS de confirmation vient d'être envoyé.
+                </p>
+                
+                <div class="bg-white rounded-2xl p-5 border border-taupe/20 text-left space-y-2.5 text-sm mb-7">
+                    <div class="flex justify-between">
+                        <span class="text-taupe">Prestation :</span>
+                        <span id="conf-service" class="font-semibold text-charcoal text-right"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-taupe">Styliste :</span>
+                        <span id="conf-stylist" class="font-medium text-charcoal"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-taupe">Date & Heure :</span>
+                        <span id="conf-datetime" class="font-semibold text-gold-dark"></span>
+                    </div>
+                </div>
+
+                <button onclick="resetAndCloseBooking()" class="bg-charcoal text-white px-8 py-3 rounded-full text-sm font-medium hover:bg-charcoal-light transition-colors cursor-pointer">
+                    Retourner sur le site
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- NOTIFICATION TOAST (REMPLACE ALERT)                                   -->
+    <!-- ===================================================================== -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 bg-charcoal text-cream px-6 py-4 rounded-2xl shadow-2xl border border-gold/30 max-w-sm">
+        <div class="w-8 h-8 rounded-full bg-gold/20 text-gold flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-paper-plane text-sm"></i>
+        </div>
+        <p id="toast-message" class="text-sm leading-snug"></p>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERACTIF                                                 -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. DONNÉES DES PRESTATIONS & TARIFS
+        const servicesData = {
+            coupes: [
+                {
+                    title: "Shampoing, Coupe & Brushing (Femme)",
+                    price: "58 €",
+                    duration: "1h00",
+                    desc: "Diagnostic visagiste, shampoing traitant avec massage crânien, coupe personnalisée et coiffage."
+                },
+                {
+                    title: "Coupe Homme & Coiffage",
+                    price: "32 €",
+                    duration: "45 min",
+                    desc: "Coupe aux ciseaux ou tondeuse, shampoing relaxant, finitions soignées et coiffage."
+                },
+                {
+                    title: "Brushing Signature",
+                    price: "38 €",
+                    duration: "45 min",
+                    desc: "Shampoing adapté à votre cuir chevelu, soin léger et mise en forme souple, lisse ou wavy."
+                },
+                {
+                    title: "Coupe Transformation & Diagnostic",
+                    price: "68 €",
+                    duration: "1h15",
+                    desc: "Changement de style complet avec étude morphologique approfondie et conseils d'entretien."
+                }
+            ],
+            couleurs: [
+                {
+                    title: "Balayage Signature & Patine",
+                    price: "135 €",
+                    duration: "2h30",
+                    desc: "Éclaircissement fondu sur-mesure, patine neutralisante haute brillance, soin et coiffage inclus."
+                },
+                {
+                    title: "Coloration Racines & Gloss",
+                    price: "75 €",
+                    duration: "1h30",
+                    desc: "Couverture parfaite ou nuance sur-mesure et allongement gloss pour raviver l'éclat des longueurs."
+                },
+                {
+                    title: "Ombré Hair Sur-Mesure",
+                    price: "155 €",
+                    duration: "3h00",
+                    desc: "Dégradé lumineux naturel avec protection de la fibre capillaire, patine et brushing."
+                },
+                {
+                    title: "Patine / Gloss Correcteur",
+                    price: "48 €",
+                    duration: "45 min",
+                    desc: "Neutralise les reflets indésirables et apporte un effet miroir entre deux balayages."
+                }
+            ],
+            soins: [
+                {
+                    title: "Soin Botox Capillaire Régénérant",
+                    price: "65 €",
+                    duration: "1h00",
+                    desc: "Cure profonde à l'acide hyaluronique et kératine pour repulper, gainer et sublimer les cheveux sensibilisés."
+                },
+                {
+                    title: "Rituel Kératine Intense",
+                    price: "55 €",
+                    duration: "45 min",
+                    desc: "Nutrition profonde sous vapeur douce pour restaurer élasticité, douceur et brillance."
+                },
+                {
+                    title: "Lissage Français / Tanin",
+                    price: "dès 180 €",
+                    duration: "3h00",
+                    desc: "Détente durable des frisottis et discipline absolue pendant 3 à 5 mois, sans formol."
+                },
+                {
+                    title: "Soin Détox Cuir Chevelu",
+                    price: "45 €",
+                    duration: "40 min",
+                    desc: "Gommage purifiant, massage stimulant et hydratation légère pour oxygéner les racines."
+                }
+            ],
+            evenementiel: [
+                {
+                    title: "Chignon & Coiffure de Soirée",
+                    price: "75 €",
+                    duration: "1h00",
+                    desc: "Attache bohème, chignon bas élégant ou demi-queue travaillée pour vos événements."
+                },
+                {
+                    title: "Forfait Mariée (Essai + Jour J)",
+                    price: "190 €",
+                    duration: "Sur-mesure",
+                    desc: "Rendez-vous d'essai complet avec conseils accessoires + coiffure le jour de la cérémonie."
+                }
+            ]
+        };
+
+        // 2. RENDU DES PRESTATIONS PAR ONGLET
+        function filterServices(category) {
+            // Mise à jour style des onglets
+            document.querySelectorAll('.service-tab').forEach(btn => {
+                btn.classList.remove('bg-charcoal', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-charcoal', 'border', 'border-taupe/20');
+            });
+            const activeTab = document.getElementById(`tab-${category}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-white', 'text-charcoal', 'border', 'border-taupe/20');
+                activeTab.classList.add('bg-charcoal', 'text-white', 'shadow-md');
+            }
+
+            // Génération des cartes
+            const grid = document.getElementById('services-grid');
+            const items = servicesData[category] || [];
+            
+            grid.innerHTML = items.map(item => `
+                <div class="bg-white p-6 sm:p-7 rounded-2xl shadow-soft border border-taupe/15 hover:border-gold/50 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-2">
+                            <h3 class="font-serif text-xl font-medium text-charcoal group-hover:text-gold-dark transition-colors">
+                                ${item.title}
+                            </h3>
+                            <span class="font-serif text-xl font-semibold text-gold shrink-0">
+                                ${item.price}
+                            </span>
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 text-xs text-taupe mb-3">
+                            <i class="fa-regular fa-clock text-gold"></i>
+                            <span>Durée estimée : ${item.duration}</span>
+                        </div>
+                        <p class="text-sm text-charcoal/70 leading-relaxed mb-5">
+                            ${item.desc}
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-taupe/10 flex justify-end">
+                        <button onclick="openBookingModal('${item.title.replace(/'/g, "\\'")} — ${item.price}')" class="inline-flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-charcoal hover:text-gold transition-colors cursor-pointer">
+                            <span>Réserver cette prestation</span>
+                            <i class="fa-solid fa-arrow-right text-gold"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. FILTRE DE LA GALERIE LOOKBOOK
+        function filterGallery(filter) {
+            document.querySelectorAll('.gallery-filter').forEach(btn => {
+                btn.classList.remove('bg-gold', 'text-white');
+                btn.classList.add('bg-cream-dark', 'text-charcoal');
+            });
+            const activeBtn = document.querySelector(`.gallery-filter[data-filter="${filter}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-cream-dark', 'text-charcoal');
+                activeBtn.classList.add('bg-gold', 'text-white');
+            }
+
+            document.querySelectorAll('.gallery-item').forEach(card => {
+                if (filter === 'all' || card.dataset.category === filter) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 4. GESTION DE LA NAVIGATION STICKY AU DÉFILEMENT
+        const navbar = document.getElementById('navbar');
+        const navSubtitle = document.getElementById('nav-subtitle');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-cream/95', 'backdrop-blur-md', 'text-charcoal', 'shadow-sm', 'py-3.5');
+                navbar.classList.remove('text-white', 'py-5');
+                navSubtitle.classList.replace('text-white/80', 'text-taupe');
+            } else {
+                navbar.classList.remove('bg-cream/95', 'backdrop-blur-md', 'text-charcoal', 'shadow-sm', 'py-3.5');
+                navbar.classList.add('text-white', 'py-5');
+                navSubtitle.classList.replace('text-taupe', 'text-white/80');
+            }
+        });
+
+        // Menu mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // 5. MODALE DE RÉSERVATION INTERACTIVE
+        const bookingModal = document.getElementById('booking-modal');
+        const bookingServiceSelect = document.getElementById('booking-service');
+        const bookingDateInput = document.getElementById('booking-date');
+
+        // Initialiser la date minimale à aujourd'hui
+        const today = new Date().toISOString().split('T')[0];
+        bookingDateInput.min = today;
+        bookingDateInput.value = today;
+
+        function openBookingModal(preselectedService = null) {
+            document.getElementById('booking-form-container').classList.remove('hidden');
+            document.getElementById('booking-confirmation').classList.add('hidden');
+            
+            if (preselectedService) {
+                // Chercher l'option correspondante
+                for (let i = 0; i < bookingServiceSelect.options.length; i++) {
+                    if (bookingServiceSelect.options[i].value.includes(preselectedService.split('—')[0].trim())) {
+                        bookingServiceSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            
+            bookingModal.classList.remove('hidden');
+            bookingModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            bookingModal.classList.add('hidden');
+            bookingModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function confirmBooking(event) {
+            event.preventDefault();
+            const service = bookingServiceSelect.value;
+            const stylist = document.querySelector('input[name="stylist"]:checked').value;
+            const rawDate = bookingDateInput.value;
+            const time = document.getElementById('booking-time').value;
+            const clientName = document.getElementById('booking-client-name').value;
+
+            // Formater la date en français
+            const formattedDate = new Date(rawDate).toLocaleDateString('fr-FR', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long'
+            });
+
+            document.getElementById('conf-name').textContent = clientName;
+            document.getElementById('conf-service').textContent = service;
+            document.getElementById('conf-stylist').textContent = stylist;
+            document.getElementById('conf-datetime').textContent = `${formattedDate} à ${time}`;
+
+            document.getElementById('booking-form-container').classList.add('hidden');
+            document.getElementById('booking-confirmation').classList.remove('hidden');
+        }
+
+        function resetAndCloseBooking() {
+            document.getElementById('booking-form').reset();
+            bookingDateInput.value = today;
+            closeBookingModal();
+        }
+
+        // Fermer la modale au clic extérieur
+        bookingModal.addEventListener('click', (e) => {
+            if (e.target === bookingModal) closeBookingModal();
+        });
+
+        // 6. FORMULAIRE DE CONTACT & TOAST
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            event.target.reset();
+            showToast(`Merci ${name} ! Votre message a bien été transmis au salon By Marciano.`);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 4500);
+        }
+
+        // 7. ANIMATIONS DOUCES AU DÉFILEMENT (INTERSECTION OBSERVER)
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        // Initialisation au chargement
+        window.addEventListener('DOMContentLoaded', () => {
+            filterServices('coupes');
+            initScrollReveal();
+        });
+    </script>
+</body>
+</html>
