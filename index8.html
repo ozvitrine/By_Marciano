@@ -136,8 +136,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ===== LOOKS (piste horizontale) ===== */
 .looks{height:340vh;position:relative;background:var(--ink2)}
-.looks__stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:84px}
-.looks__head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.looks__stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:96px}
+.looks__head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:32px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;transition:.3s}
 .chip:hover,.chip.on{border-color:var(--gold);color:var(--gold)}
@@ -149,9 +149,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .look:hover .img i{transform:scale(1.07)}
 .look .img::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(26,10,20,.7))}
 .look .cap{display:flex;justify-content:space-between;gap:10px;margin-top:14px;align-items:baseline}
-.look .cap b{font-family:var(--serif);font-weight:400;font-size:1.45rem}
+.look .cap b{font-family:var(--serif);font-weight:400;font-size:1.45rem;white-space:nowrap}
 .look .cap small{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
-.looks__prog{margin-top:40px;height:1px;background:var(--line)}
+.look.ig{width:clamp(270px,23vw,330px)}
+.igbox{position:relative;height:min(50vh,480px);overflow:hidden;background:#fff;border:1px solid var(--line)}
+.igbox iframe{position:absolute;top:0;left:0;width:100%;height:900px;border:0;background:#fff}
+.igbox .cover{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:flex-end;padding:14px;background:linear-gradient(transparent 70%,rgba(26,10,20,.45));opacity:0;transition:opacity .4s}
+.igbox .cover span{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;background:var(--ivory);color:var(--ink);padding:7px 11px;font-weight:600}
+.look.ig:hover .cover,.igbox .cover:focus-visible{opacity:1}
+.looks__prog{margin-top:28px;height:1px;background:var(--line)}
 .looks__prog i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
 
 /* ===== CLIENTÈLE + SERVICES ===== */
@@ -354,10 +360,10 @@ dialog::backdrop{background:rgba(10,4,8,.7);backdrop-filter:blur(5px)}
   <div class="looks__stage grain">
     <div class="wrap looks__head">
       <div>
-        <p class="eyebrow">De saison</p>
+        <p class="eyebrow">Sur Instagram</p>
         <h2 class="display h2" style="margin-top:20px">Les looks <em>du moment</em></h2>
       </div>
-      <div class="chips" id="chips"></div>
+      <a class="btn btn-line" href="https://www.instagram.com/bymarcianovincennes/" target="_blank" rel="noopener">Suivre @bymarcianovincennes ↗</a>
     </div>
     <div class="track" id="track"></div>
     <div class="wrap"><div class="looks__prog"><i id="lprog"></i></div></div>
@@ -485,18 +491,10 @@ const FAMILLES = [
     items:["Coupe homme","Coupe & barbe","Coupe enfant","Coupe junior"], g:"linear-gradient(150deg,#5d5a60,#2a272c 60%,#141215)" },
 ];
 
-const LOOKS = [
-  { cat:"Balayages", t:"Balayage miel", g:"linear-gradient(160deg,#f1dcb6,#c79a5b 55%,#5b3a21)" },
-  { cat:"Coupes", t:"Carré flou", g:"linear-gradient(160deg,#5a463c,#1d1512)" },
-  { cat:"Couleur", t:"Prune profond", g:"linear-gradient(150deg,#c27aa6,#7d2a5e 50%,#2b0f20)" },
-  { cat:"Lissages", t:"Lissage miroir", g:"linear-gradient(170deg,#2a1d18,#5a3b2b 60%,#8e6a4f)" },
-  { cat:"Balayages", t:"Blond polaire", g:"linear-gradient(150deg,#f8f5ef,#dcd8cf 50%,#a9a7a2)" },
-  { cat:"Couleur", t:"Cuivré lumineux", g:"linear-gradient(150deg,#ee9d63,#a4461d 60%,#5a210d)" },
-  { cat:"Coupes", t:"Dégradé homme", g:"linear-gradient(140deg,#6b686e,#151316)" },
-  { cat:"Coiffage", t:"Chignon de mariée", g:"linear-gradient(160deg,#f1e8de,#cdb8a3 60%,#8f7660)" },
-  { cat:"Balayages", t:"Châtain lumineux", g:"linear-gradient(160deg,#c9a27a,#7a5236 55%,#2f1d12)" },
-];
-// Pour une photo : ajouter img:"photos/xxx.jpg" à un look ou à une famille.
+// Looks du moment : publications du compte Instagram @bymarcianovincennes, affichées avec le lecteur officiel d'Instagram.
+// Pour changer une publication : remplacer le code (la partie après /p/ dans l'adresse de la publication).
+const INSTAGRAM = ["DgFgPlCjl-_","Cx2kUfNLV-y","CsweMGoLCyg","CsweKDSrkZf","CsweH2cLHzO","Cmrfmk8rY2d","Cmrfh89LUVJ","CiSxR0usnmp","CiSxMIKM38w","CiSxHjOsTa3"];
+// Pour une photo dans les prestations : ajouter img:"photos/xxx.jpg" à une famille.
 
 const HORAIRES = [null,[9.5,19.5],[9.5,19.5],[9.5,19.5],[9.5,20.5],[9.5,19.5],[9,19]];
 const JOURS = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
@@ -617,11 +615,13 @@ const fio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
   $("#count").textContent=`${String(i+1).padStart(2,"0")} / ${String(FAMILLES.length).padStart(2,"0")}`;}),{rootMargin:"-45% 0px -45% 0px"});
 fams.forEach(f=>fio.observe(f));
 
-/* ---------- Looks : piste horizontale ---------- */
-const cats=["Tout",...new Set(LOOKS.map(l=>l.cat))];
-$("#chips").innerHTML=cats.map((c,i)=>`<button class="chip ${i?"":"on"}" data-c="${c}">${c}</button>`).join("");
-$("#track").innerHTML=LOOKS.map(l=>`<figure class="look" data-c="${l.cat}"><div class="img"><i style="background:${bgOf(l)}"></i></div><figcaption class="cap"><b>${l.t}</b><small>${l.cat}</small></figcaption></figure>`).join("");
-$$(".chip").forEach(b=>b.onclick=()=>{$$(".chip").forEach(x=>x.classList.toggle("on",x===b));$$(".look").forEach(l=>l.classList.toggle("dim",b.dataset.c!=="Tout"&&l.dataset.c!==b.dataset.c))});
+/* ---------- Looks : piste horizontale de publications Instagram ---------- */
+$("#track").innerHTML=INSTAGRAM.map((c,i)=>`<figure class="look ig">
+  <div class="igbox">
+    <iframe src="https://www.instagram.com/p/${c}/embed/" loading="lazy" scrolling="no" title="Publication Instagram ${i+1} de By Marciano" tabindex="-1"></iframe>
+    <a class="cover" href="https://www.instagram.com/p/${c}/" target="_blank" rel="noopener" aria-label="Voir la publication ${i+1} sur Instagram"><span>Voir sur Instagram ↗</span></a>
+  </div>
+  <figcaption class="cap"><b>N° ${String(i+1).padStart(2,"0")}</b><small>@bymarcianovincennes</small></figcaption></figure>`).join("");
 const looks=$("#looks"), track=$("#track");
 function looksTick(){
   const r=looks.getBoundingClientRect(), total=looks.offsetHeight-innerHeight, p=clamp(-r.top/total);
